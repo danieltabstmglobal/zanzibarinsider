@@ -73,7 +73,7 @@
       if(!a){a=new Audio();a.preload='none'}
       if(a.paused){a.src=r.dataset.stream+'?t='+Date.now();a.play().then(function(){
         r.classList.add('on');ico.textContent='❚❚';btn.setAttribute('aria-label',btn.dataset.pause);title();timer=setInterval(title,30000)
-      }).catch(function(){window.open(document.querySelector('.rapp').href,'_blank')})}
+      }).catch(function(){window.open(r.dataset.app,'_blank')})}
       else{a.pause();a.removeAttribute('src');a.load();r.classList.remove('on');ico.textContent='▶';btn.setAttribute('aria-label',btn.dataset.play);clearInterval(timer)}
     });
   }

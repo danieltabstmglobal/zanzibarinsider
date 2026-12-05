@@ -102,6 +102,7 @@ def header(cur):
         for l in LANGS)
     return f'''<header class="site-header"><div class="wrap">
 <a class="logo" href="{page_path('index', L)}">Zanzibar<span>Insider</span></a>
+{radio_btn()}
 <button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
 <nav class="nav">{items}<span class="langs">{sw}</span></nav>
 </div></header>'''
@@ -161,7 +162,6 @@ def page(key, title, desc, body, hero_img, noindex=False, article=None):
 {body}
 {newsletter_band()}
 {footer()}
-{radio_bar()}
 <script src="/assets/site.js"></script>
 </body></html>
 '''
@@ -201,11 +201,10 @@ def newsletter_band():
 </div></div></section>'''
 
 
-def radio_bar():
-    return f'''<div class="radio" data-stream="{RADIO_STREAM}" data-np="{RADIO_NP}">
-<button class="rplay" type="button" aria-label="{tx("Fumba Town Radio abspielen", "Play Fumba Town Radio")}" data-play="{tx("Abspielen", "Play")}" data-pause="{tx("Pause", "Pause")}"><span class="ri">▶</span></button>
-<div class="rtxt"><b>Fumba Town Radio <i class="live">live</i></b><span class="rnp">{tx("Musik, Sansibar-News, Wetter", "Music, Zanzibar news, weather")}</span></div>
-<a class="rapp" href="{RADIO}" title="{tx("Radio-App öffnen", "Open the radio app")}" aria-label="{tx("Radio-App öffnen", "Open the radio app")}">↗</a>
+def radio_btn():
+    return f'''<div class="radio" data-stream="{RADIO_STREAM}" data-np="{RADIO_NP}" data-app="{RADIO}">
+<button class="rplay" type="button" aria-label="{tx("Fumba Town Radio abspielen", "Play Fumba Town Radio")}" data-play="{tx("Fumba Town Radio abspielen", "Play Fumba Town Radio")}" data-pause="{tx("Radio anhalten", "Pause radio")}"><span class="ri">▶</span></button>
+<a class="rtxt" href="{RADIO}" title="{tx("Radio-App öffnen", "Open the radio app")}"><b>Fumba Radio <i class="live">live</i></b><span class="rnp"></span></a>
 </div>'''
 
 

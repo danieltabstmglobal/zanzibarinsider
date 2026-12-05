@@ -304,16 +304,16 @@ details.cm-empty[open]{box-shadow:none}
 .nlform .nlnote a{color:inherit}
 .nlform .fmsg.good{color:#8fe3b0}.nlform .fmsg.err{color:#ffb4a8}
 @media(max-width:860px){.nl{grid-template-columns:1fr;gap:20px}}
-/* Radio */
-.radio{position:fixed;right:16px;bottom:16px;z-index:60;display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 10px 6px 6px;box-shadow:var(--shadow);max-width:min(340px,calc(100vw - 32px))}
-.rplay{width:40px;height:40px;flex:0 0 40px;border-radius:50%;border:0;background:var(--sea);color:#fff;font-size:.95rem;cursor:pointer}
-.rplay:hover{background:var(--ink)}
-.radio.on .rplay{background:var(--spice)}
-.rtxt{display:flex;flex-direction:column;line-height:1.2;min-width:0}
-.rtxt b{font-size:.85rem}
-.rnp{font-size:.75rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.live{font-style:normal;font-size:.62rem;text-transform:uppercase;letter-spacing:.08em;background:var(--spice);color:#fff;border-radius:4px;padding:1px 5px;margin-left:4px;vertical-align:middle}
-.rapp{text-decoration:none;color:var(--sea);font-weight:700;padding:0 4px}
-@media(max-width:520px){.radio:not(.on) .rtxt{display:none}.radio:not(.on){padding-right:6px}.radio:not(.on) .rapp{display:none}}
-body{padding-bottom:0}
-.site-footer{padding-bottom:96px}
+/* Radio in der Titelleiste */
+.radio{display:flex;align-items:center;gap:10px;margin:0 auto 0 28px;padding:4px 14px 4px 4px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);min-width:0;max-width:320px}
+.rplay{width:34px;height:34px;flex:0 0 34px;border-radius:50%;border:0;background:var(--lagoon);color:#06262c;font-size:.8rem;cursor:pointer;transition:background .2s}
+.rplay:hover{background:#fff}
+.radio.on .rplay{background:var(--spice);color:#fff}
+.rtxt{display:flex;flex-direction:column;line-height:1.15;min-width:0;color:#fff;text-decoration:none}
+.rtxt b{font-size:.82rem;white-space:nowrap}
+.rnp{font-size:.72rem;color:rgba(255,255,255,.7);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rnp:empty{display:none}
+.live{font-style:normal;font-size:.6rem;text-transform:uppercase;letter-spacing:.08em;background:var(--spice);color:#fff;border-radius:4px;padding:1px 5px;margin-left:4px;vertical-align:middle}
+@media(max-width:1180px){.radio .rnp{display:none}}
+@media(max-width:1040px){.radio{margin-left:16px;padding-right:4px}.radio .rtxt{display:none}}
+@media(max-width:860px){.radio{margin:0 8px 0 auto}}
