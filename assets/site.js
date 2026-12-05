@@ -110,7 +110,25 @@
     return '<table class="tbl tide"><tbody>'+days.slice(0,4).map(function(d,i){var es=by[d.date]||[];
       return '<tr><th>'+day(d.date,i)+'</th><td>'+es.map(function(e){return '<span class="t '+e.kind+'">'+(e.kind==='high'?'▲ ':'▼ ')+e.time+' <i>'+(e.level>0?'+':'')+n(e.level,1)+' m</i></span>'}).join('')+'</td></tr>'}).join('')+'</tbody></table>'+
       '<p class="small muted">▲ '+(de?'Hochwasser':'High tide')+' · ▼ '+(de?'Niedrigwasser':'Low tide')+'</p>'}
-  fetch('/api/weather').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+  // Daten direkt von Open-Meteo (der Server von Vercel wird dort gedrosselt). Gezeiten aus dem Meeresspiegel-Modell,
+  // um 33 Minuten an die harmonische Gezeitentabelle für Sansibar angeglichen (wie im Fumba Town Radio).
+  var TZ='&timezone=Africa%2FDar_es_Salaam&forecast_days=7';
+  function get(u){return fetch(u).then(function(r){if(!r.ok)throw 0;return r.json()})}
+  function marine(lat,lon){return get('https://marine-api.open-meteo.com/v1/marine?latitude='+lat+'&longitude='+lon+TZ+'&cell_selection=sea&current=sea_surface_temperature&daily=wave_height_max&hourly=sea_level_height_msl')}
+  function ev(h){var o=[],t=h.time||[],l=h.sea_level_height_msl||[];
+    for(var i=1;i<l.length-1;i++){var a=l[i-1],b=l[i],c=l[i+1];if(a==null||b==null||c==null)continue;
+      var hi=b>a&&b>=c,lo=b<a&&b<=c;if(!hi&&!lo)continue;var den=a-2*b+c,off=den?Math.max(-.5,Math.min(.5,.5*(a-c)/den)):0;
+      var ms=new Date(t[i]+':00+03:00').getTime()+off*36e5+33*6e4,loc=new Date(ms+3*36e5).toISOString();
+      o.push({kind:hi?'high':'low',date:loc.slice(0,10),time:loc.slice(11,16),level:b-.25*(a-c)*off})}
+    return o}
+  Promise.all([
+    get('https://api.open-meteo.com/v1/forecast?latitude=-6.165&longitude=39.199'+TZ+'&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,wind_direction_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,wind_speed_10m_max,wind_direction_10m_dominant,uv_index_max,sunrise,sunset'),
+    marine(-6.30,39.20),marine(-6.27,39.56)
+  ]).then(function(r){var f=r[0],mw=r[1],me=r[2],D=f.daily,cu=f.current||{};
+    return {updated:cu.time,current:{temp:cu.temperature_2m,feels:cu.apparent_temperature,humidity:cu.relative_humidity_2m,code:cu.weather_code,wind:cu.wind_speed_10m,windDir:cu.wind_direction_10m,time:cu.time,sea:mw.current&&mw.current.sea_surface_temperature},
+      days:D.time.map(function(t,i){return{date:t,code:D.weather_code[i],tmax:D.temperature_2m_max[i],tmin:D.temperature_2m_min[i],rainProb:D.precipitation_probability_max[i],rain:D.precipitation_sum[i],wind:D.wind_speed_10m_max[i],windDir:D.wind_direction_10m_dominant[i],uv:D.uv_index_max[i],sunrise:(D.sunrise[i]||'').slice(11),sunset:(D.sunset[i]||'').slice(11),waves:mw.daily&&mw.daily.wave_height_max[i]}}),
+      tides:{west:ev(mw.hourly||{}),east:ev(me.hourly||{})}}
+  }).then(function(d){
     var c=d.current,w=wc(c.code),t0=d.days[0]||{};
     q('ico').textContent=w.ico;q('temp').textContent=n(c.temp)+' °C';
     q('feels').textContent=n(c.feels)+' °C';q('hum').textContent=n(c.humidity)+' %';
