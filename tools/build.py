@@ -19,7 +19,10 @@ WHATSAPP = "https://chat.whatsapp.com/CXYRM1ETmKn4OSwCPLrMH8?mode=gi_t"
 FUMBA_TIMES = "https://fumba.town/the-fumba-times/"
 MAIL = "office@fumbatown.agency"
 TEL = "+49 155 630 586 76"
-EDITORIAL_MAIL = "redaktion@zanzibarinsider.com"  # Platzhalter, Postfach einrichten
+EDITORIAL_MAIL = "redaktion@zanzibarinsider.com"
+RADIO = "https://fumbatownradio.app"
+RADIO_STREAM = "https://stream.perspektiveausland.app/listen/fumba_town_radio/radio.mp3"
+RADIO_NP = "https://stream.perspektiveausland.app/api/nowplaying/fumba_town_radio"
 
 NOINDEX = {"kunden"}  # per Direktlink erreichbar, nicht in Sitemap
 LANGS = ["de", "en"]               # später: "ru", "it"
@@ -34,6 +37,7 @@ SLUGS = {
     "verzeichnis": {"de": "verzeichnis", "en": "directory"},
     "kunden":     {"de": "kunden", "en": "clients"},
     "sowirarbeiten": {"de": "so-arbeiten-wir", "en": "how-we-work"},
+    "news":       {"de": "news", "en": "news"},
 }
 L = "de"  # aktive Sprache, wird in build_lang gesetzt
 
@@ -66,6 +70,14 @@ def load_dir():
     return d, c
 
 
+def load_news():
+    n = json.load(open(os.path.join(ROOT, "data/news.json")))
+    n["items"].sort(key=lambda x: (x["date"], x["id"]), reverse=True)
+    for it in n["items"]:
+        SLUGS["n:" + it["id"]] = {"de": "news/" + it["id"], "en": "news/" + it["id"]}
+    return n
+
+
 def loc(v):
     """Wert, der str oder {de,en,...} sein kann."""
     if isinstance(v, dict):
@@ -77,11 +89,11 @@ def loc(v):
 def nav_items():
     return [("index", tx("Start", "Home")), ("reisen", tx("Reisen", "Travel")),
             ("leben", tx("Leben auf Sansibar", "Living here")),
-            ("verzeichnis", tx("Verzeichnis", "Directory"))]
+            ("verzeichnis", tx("Verzeichnis", "Directory")), ("news", "News")]
 
 
 def header(cur):
-    items = "".join('<a href="%s"%s>%s</a>' % (url(p), ' aria-current="page"' if p == cur else "", t)
+    items = "".join('<a href="%s"%s>%s</a>' % (url(p), ' aria-current="page"' if (p == cur or (p == "news" and cur.startswith("n:"))) else "", t)
                     for p, t in nav_items())
     items += '<a href="%s">%s</a>' % (url("verzeichnis", "tipp"), tx("Mitmachen", "Join in"))
     sw = "".join(
@@ -106,7 +118,7 @@ def footer():
 <div class="foot">
 <div><a class="logo" href="{page_path('index', L)}" style="display:inline-block;margin-bottom:.8rem">Zanzibar<span>Insider</span></a>
 <p>{tx("Der Wegweiser für Sansibar: zum Reisen, zum Leben und für alle, die mit uns ankommen.", "Your guide to Zanzibar: for travelling, for living here and for everyone arriving with us.")}</p></div>
-<div><h4>{tx("Entdecken", "Explore")}</h4><a href="{url('reisen')}">{tx("Reisen", "Travel")}</a><a href="{url('leben')}">{tx("Leben auf Sansibar", "Living here")}</a><a href="{url('verzeichnis')}">{tx("Verzeichnis", "Directory")}</a><a href="{url('sowirarbeiten')}">{tx("So arbeiten wir", "How we work")}</a></div>
+<div><h4>{tx("Entdecken", "Explore")}</h4><a href="{url('reisen')}">{tx("Reisen", "Travel")}</a><a href="{url('leben')}">{tx("Leben auf Sansibar", "Living here")}</a><a href="{url('verzeichnis')}">{tx("Verzeichnis", "Directory")}</a><a href="{url('news')}">News</a><a href="{RADIO}">Fumba Town Radio</a><a href="{url('sowirarbeiten')}">{tx("So arbeiten wir", "How we work")}</a></div>
 <div><h4>{tx("Initiiert von", "Initiated by")}</h4><a href="{FT}">FumbaTown Agency</a><a href="{PA}">Perspektive Ausland</a></div>
 <div><h4>{tx("Weiterlesen", "Further reading")}</h4><a href="{WA_SZ}">Wohnsitz Ausland</a><a href="{FUMBA_TIMES}">The Fumba Times</a></div>
 <div><h4>{tx("Kontakt", "Contact")}</h4><a href="{url('verzeichnis', 'tipp')}">{tx("Tipp einsenden", "Submit a tip")}</a><a href="mailto:{EDITORIAL_MAIL}">{EDITORIAL_MAIL}</a><a href="{url('verzeichnis')}?c=gruppen">{tx("WhatsApp-Gruppen", "WhatsApp groups")}</a></div>
@@ -115,13 +127,19 @@ def footer():
 </div></footer>'''
 
 
-def page(key, title, desc, body, hero_img, noindex=False):
+def page(key, title, desc, body, hero_img, noindex=False, article=None):
     canon = SITE + page_path(key, L)
     alts = "".join(f'<link rel="alternate" hreflang="{l}" href="{SITE}{page_path(key, l)}">' for l in LANGS)
     alts += f'<link rel="alternate" hreflang="x-default" href="{SITE}{page_path(key, "de")}">'
-    ld = json.dumps({"@context": "https://schema.org", "@type": "WebSite", "name": "Zanzibar Insider",
-                     "url": SITE, "inLanguage": L,
-                     "publisher": {"@type": "Organization", "name": "FumbaTown Agency", "url": FT}}, ensure_ascii=False)
+    ld = {"@context": "https://schema.org", "@type": "WebSite", "name": "Zanzibar Insider",
+          "url": SITE, "inLanguage": L,
+          "publisher": {"@type": "Organization", "name": "FumbaTown Agency", "url": FT}}
+    if article:
+        ld = {"@context": "https://schema.org", "@type": "NewsArticle", "headline": title.split(" | ")[0],
+              "datePublished": article["date"], "inLanguage": L, "mainEntityOfPage": canon,
+              "image": f"{SITE}/img/{hero_img}",
+              "publisher": {"@type": "Organization", "name": "Zanzibar Insider", "url": SITE}}
+    ld = json.dumps(ld, ensure_ascii=False)
     return f'''<!DOCTYPE html>
 <html lang="{L}"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -129,7 +147,7 @@ def page(key, title, desc, body, hero_img, noindex=False):
 <meta name="description" content="{esc(desc)}">
 {'<meta name="robots" content="noindex, follow">' if noindex else ''}
 <link rel="canonical" href="{canon}">{alts}
-<meta property="og:type" content="website"><meta property="og:locale" content="{LOCALES[L]}">
+<meta property="og:type" content="{'article' if article else 'website'}"><meta property="og:locale" content="{LOCALES[L]}">
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{canon}"><meta property="og:image" content="{SITE}/img/{hero_img}">
 <meta name="twitter:card" content="summary_large_image">
@@ -141,7 +159,9 @@ def page(key, title, desc, body, hero_img, noindex=False):
 </head><body data-lang="{L}">
 {header(key)}
 {body}
+{newsletter_band()}
 {footer()}
+{radio_bar()}
 <script src="/assets/site.js"></script>
 </body></html>
 '''
@@ -165,6 +185,56 @@ def cta_band(h, p, primary=None, second=None):
     return f'''<section class="cta-band"><div class="wrap narrow">
 <h2>{h}</h2><p class="lead">{p}</p>
 <div class="btn-row"><a class="btn btn-primary" href="{primary[0]}">{primary[1]}</a><a class="btn btn-ghost" href="{second[0]}">{second[1]}</a></div>
+</div></section>'''
+
+
+def newsletter_band():
+    return f'''<section class="nl-band" id="newsletter"><div class="wrap"><div class="nl">
+<div><span class="eyebrow">{tx("Newsletter", "Newsletter")}</span>
+<h2>{tx("Jeden Freitag: <em>Sansibar in fünf Minuten</em>", "Every Friday: <em>Zanzibar in five minutes</em>")}</h2>
+<p>{tx("Die wichtigsten Meldungen der Woche, neue Tipps aus dem Verzeichnis und was am Wochenende los ist. Kostenlos, jederzeit abbestellbar.", "The week's key news, new tips from the directory and what's on at the weekend. Free, unsubscribe any time.")}</p></div>
+<form class="nlform" novalidate><input type="email" name="email" placeholder="{tx("Deine E-Mail-Adresse", "Your email address")}" autocomplete="email" required aria-label="E-Mail">
+<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="btn btn-primary" type="submit">{tx("Anmelden", "Subscribe")}</button>
+<p class="small nlnote">{tx("Du bekommst eine E-Mail zur Bestätigung. Versand über MailerLite, Hinweise in der", "You will get an email to confirm. Sent via MailerLite, see our")} <a href="{FT}/rechtliches">{tx("Datenschutzerklärung", "privacy policy")}</a>.</p>
+<span class="fmsg small" role="status"></span></form>
+</div></div></section>'''
+
+
+def radio_bar():
+    return f'''<div class="radio" data-stream="{RADIO_STREAM}" data-np="{RADIO_NP}">
+<button class="rplay" type="button" aria-label="{tx("Fumba Town Radio abspielen", "Play Fumba Town Radio")}" data-play="{tx("Abspielen", "Play")}" data-pause="{tx("Pause", "Pause")}"><span class="ri">▶</span></button>
+<div class="rtxt"><b>Fumba Town Radio <i class="live">live</i></b><span class="rnp">{tx("Musik, Sansibar-News, Wetter", "Music, Zanzibar news, weather")}</span></div>
+<a class="rapp" href="{RADIO}" title="{tx("Radio-App öffnen", "Open the radio app")}" aria-label="{tx("Radio-App öffnen", "Open the radio app")}">↗</a>
+</div>'''
+
+
+def fmt_date(ymd):
+    try:
+        y, m, d = ymd.split("-")
+        if L == "de":
+            return f"{int(d)}. {MONTHS['de'][int(m) - 1]} {y}"
+        return f"{int(d)} {MONTHS['en'][int(m) - 1]} {y}"
+    except Exception:
+        return ymd
+
+
+def news_card(it, cats):
+    radio = f' · <span class="onair">{tx("auch im Radio", "also on air")}</span>' if it.get("radio") else ""
+    return f'''<a class="ncard rv" href="{url('n:' + it['id'])}">
+<span class="nmeta">{esc(loc(cats.get(it['cat'], it['cat'])))} · {fmt_date(it['date'])}{radio}</span>
+<h3>{esc(loc(it['title']))}</h3><p>{esc(loc(it['teaser']))}</p><span class="go">{tx("Weiterlesen →", "Read more →")}</span></a>'''
+
+
+def news_band(n, k=3):
+    if not n["items"]:
+        return ""
+    cards = "".join(news_card(it, n["cats"]) for it in n["items"][:k])
+    return f'''<section class="news-band"><div class="wrap">
+<div class="head"><span class="eyebrow">{tx("Insider-News", "Insider news")}</span><h2>{tx("Was gerade <em>auf der Insel</em> passiert", "What's happening <em>on the island</em>")}</h2>
+<p class="lead">{tx("Mehrmals pro Woche: Meldungen mit Quelle, eingeordnet für Reisende und alle, die hier leben.", "Several times a week: news with sources, put into context for travellers and everyone living here.")}</p></div>
+<div class="grid g3">{cards}</div>
+<div class="btn-row"><a class="btn btn-line" href="{url('news')}">{tx("Alle Meldungen", "All news")}</a><a class="btn btn-line" href="#newsletter">{tx("Newsletter abonnieren", "Subscribe to the newsletter")}</a></div>
 </div></section>'''
 
 
@@ -295,7 +365,7 @@ def p_index(d, c):
 <div class="body"><span class="tag">C · {tx('Für Bewohner', 'For residents')}</span><h3>{tx('Schon hier?', 'Already here?')}</h3>
 <p>{tx('Verzeichnis, Märkte, Ärzte, Handwerker und die Community.', 'Directory, markets, doctors, tradespeople and the community.')}</p><span class="go">{tx('Zum Verzeichnis →', 'To the directory →')}</span></div></a>
 </div></div></section>
-
+''' + news_band(NEWS) + f'''
 <section><div class="wrap"><div class="grid g4">
 <div class="fact rv"><b>{tx('90 Tage', '90 days')}</b><span>{tx('Besuchsvisum für Touristen, online oder bei Ankunft', 'Visitor visa for tourists, online or on arrival')}</span></div>
 <div class="fact rv"><b>15–25 min</b><span>{tx('Vom Flughafen nach Fumba Town', 'From the airport to Fumba Town')}</span></div>
@@ -773,7 +843,50 @@ def p_sowir(d, c):
             body, "strand_restaurant.webp")
 
 
-PAGES = {"index": p_index, "reisen": p_reisen, "leben": p_leben, "verzeichnis": p_verzeichnis, "kunden": p_kunden, "sowirarbeiten": p_sowir}
+def p_news(d, c):
+    n = NEWS
+    cards = "".join(news_card(it, n["cats"]) for it in n["items"])
+    body = hero("bunte_boote.webp", tx("Insider-News", "Insider news"),
+                tx("Neues <em>von der Insel</em>", "News <em>from the island</em>"),
+                tx("Kurze Meldungen mit Quelle und Datum, eingeordnet für Reisende, Expats und alle, die hier leben. Recherchiert gemeinsam mit dem Fumba Town Radio.",
+                   "Short news items with source and date, put into context for travellers, expats and everyone living here. Researched together with Fumba Town Radio."),
+                crumbs=crumbs("News"))
+    body += f'''<section><div class="wrap">
+<div class="grid g3">{cards}</div>
+<p class="small muted" style="margin-top:2rem">{tx("Hinweis, Korrektur oder Thema für uns?", "A tip, correction or topic for us?")} <a href="mailto:{EDITORIAL_MAIL}?subject=News">{EDITORIAL_MAIL}</a> · <a href="{RADIO}">{tx("Nachrichten im Fumba Town Radio hören", "Listen to the news on Fumba Town Radio")}</a></p>
+</div></section>'''
+    return (tx("Sansibar News: aktuelle Meldungen eingeordnet | Zanzibar Insider", "Zanzibar news, put into context | Zanzibar Insider"),
+            tx("Aktuelle Nachrichten aus Sansibar mit Quelle und Einordnung: Reisen, Einreise, Leben und Wirtschaft auf der Insel.",
+               "Current news from Zanzibar with sources and context: travel, entry rules, living and business on the island."),
+            body, "bunte_boote.webp")
+
+
+def p_article(it):
+    cats = NEWS["cats"]
+    paras = "".join(f"<p>{esc(p)}</p>" for p in loc(it["body"]))
+    srcs = ", ".join(f'<a href="{esc(s["url"])}" rel="noopener">{esc(s["name"])}</a>' for s in it.get("sources", []))
+    radio = f'<p class="small"><span class="onair">{tx("Auch im Fumba Town Radio gelaufen.", "Also on air on Fumba Town Radio.")}</span> <a href="{RADIO}">{tx("Jetzt reinhören", "Listen now")}</a></p>' if it.get("radio") else ""
+    more = [x for x in NEWS["items"] if x["id"] != it["id"]][:3]
+    morecards = "".join(news_card(x, cats) for x in more)
+    title = loc(it["title"])
+    body = f'''<article class="art"><div class="wrap narrow">
+<div class="crumbs"><a href="{page_path('index', L)}">{tx("Start", "Home")}</a> / <a href="{url('news')}">News</a></div>
+<span class="nmeta">{esc(loc(cats.get(it['cat'], it['cat'])))} · {fmt_date(it['date'])}</span>
+<h1>{esc(title)}</h1>
+<p class="lead">{esc(loc(it['teaser']))}</p>
+{paras}
+<div class="note"><b>{tx("Was heißt das für dich?", "What does this mean for you?")}</b><br>{esc(loc(it['tip']))}</div>
+<p class="small muted src">{tx("Quellen", "Sources")}: {srcs} · {tx("Stand", "As of")}: {fmt_date(it['date'])}</p>
+{radio}
+</div></article>
+<section class="band"><div class="wrap"><div class="head"><h2>{tx("Weitere Meldungen", "More news")}</h2></div>
+<div class="grid g3">{morecards}</div>
+<div class="btn-row"><a class="btn btn-line" href="{url('news')}">{tx("Alle Meldungen", "All news")}</a></div></div></section>'''
+    return (f"{title} | Zanzibar Insider", loc(it["teaser"]), body, "bunte_boote.webp")
+
+
+PAGES = {"index": p_index, "reisen": p_reisen, "leben": p_leben, "verzeichnis": p_verzeichnis, "kunden": p_kunden, "sowirarbeiten": p_sowir, "news": p_news}
+NEWS = {"cats": {}, "items": []}
 
 
 def write(path, content):
@@ -790,13 +903,20 @@ def build_lang(lang, d, c):
         rel = page_path(key, lang).strip("/")
         fname = (rel + ".html") if (rel and key != "index") else (rel + "/index.html" if rel else "index.html")
         write(fname, page(key, title, desc, body, img, noindex=(key in NOINDEX)))
+    for it in NEWS["items"]:
+        key = "n:" + it["id"]
+        title, desc, body, img = p_article(it)
+        write(page_path(key, lang).strip("/") + ".html", page(key, title, desc, body, img, article=it))
 
 
 def main():
+    global NEWS
     d, c = load_dir()
+    NEWS = load_news()
     for lang in LANGS:
         build_lang(lang, d, c)
     urls = [SITE + page_path(k, l) for l in LANGS for k in PAGES if k not in NOINDEX]
+    urls += [SITE + page_path("n:" + it["id"], l) for l in LANGS for it in NEWS["items"]]
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           + "".join(f"<url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n")
     write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")

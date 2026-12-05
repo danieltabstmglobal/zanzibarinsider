@@ -1,4 +1,4 @@
-// Nimmt Tipps und Kommentare entgegen: Mail an die Redaktion, optional zusätzlich als GitHub-Issue.
+// Nimmt Tipps, Kommentare und Newsletter-Anmeldungen entgegen. Tipps/Kommentare: Mail an die Redaktion, optional zusätzlich als GitHub-Issue.
 // Umgebungsvariablen (Vercel):
 //   SMTP_USER, SMTP_PASS   Postfach für den Versand (Hostinger, smtp.hostinger.com:465)
 //   FORM_RECIPIENTS        Empfänger, kommagetrennt (Standard: office@fumbatown.agency,daniel.taborek@me.com)
@@ -38,6 +38,30 @@ async function createIssue(title, body, labels) {
   return r.ok;
 }
 
+// Newsletter: Anmeldung über die eingebetteten MailerLite-Formulare (Double-Opt-in, Gruppe je Sprache)
+const ML_ACCOUNT = '2074516';
+const ML_FORMS = { de: '206048765702833570', en: '206048766852072992' };
+
+async function subscribe(b, res) {
+  const email = clean(b.email, 200);
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return res.status(400).json({ ok: false });
+  const form = ML_FORMS[b.lang] || ML_FORMS.en;
+  try {
+    const r = await fetch(`https://assets.mailerlite.com/jsonp/${ML_ACCOUNT}/forms/${form}/subscribe`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({ 'fields[email]': email, 'ml-submit': '1', anticsrf: 'true' }).toString()
+    });
+    const d = await r.json().catch(() => ({}));
+    if (d.success) return res.status(200).json({ ok: true });
+    console.error('newsletter failed', r.status, JSON.stringify(d).slice(0, 300));
+    return res.status(d.errors ? 400 : 502).json({ ok: false });
+  } catch (e) {
+    console.error('newsletter failed', e && e.message);
+    return res.status(502).json({ ok: false });
+  }
+}
+
 module.exports = async (req, res) => {
   if (req.method !== 'POST') return res.status(405).json({ ok: false });
   const origin = req.headers.origin || '';
@@ -50,6 +74,8 @@ module.exports = async (req, res) => {
   const recent = (hits.get(ip) || []).filter(t => now - t < 10 * 60 * 1000);
   if (recent.length >= 5) return res.status(429).json({ ok: false });
   hits.set(ip, recent.concat(now));
+
+  if (b.type === 'newsletter') return subscribe(b, res);
 
   const type = b.type === 'kommentar' ? 'kommentar' : 'tipp';
   const text = clean(b.text, 2000);

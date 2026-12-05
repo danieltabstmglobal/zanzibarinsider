@@ -60,3 +60,33 @@
     e.preventDefault();var d=new FormData(tf);
     send(tf,{type:'tipp',cat:d.get('cat'),name:d.get('name'),text:d.get('text'),contact:d.get('contact'),from:d.get('from'),website:d.get('website')})});
 })();
+
+/* Radio und Newsletter */
+(function(){
+  var lang=document.body.getAttribute('data-lang')||'de';
+  var r=document.querySelector('.radio');
+  if(r){
+    var btn=r.querySelector('.rplay'),ico=r.querySelector('.ri'),np=r.querySelector('.rnp'),a=null,timer=null;
+    function title(){fetch(r.dataset.np,{cache:'no-store'}).then(function(x){return x.json()}).then(function(d){
+      var s=d&&d.now_playing&&d.now_playing.song;if(s&&s.text)np.textContent=s.text}).catch(function(){})}
+    btn.addEventListener('click',function(){
+      if(!a){a=new Audio();a.preload='none'}
+      if(a.paused){a.src=r.dataset.stream+'?t='+Date.now();a.play().then(function(){
+        r.classList.add('on');ico.textContent='❚❚';btn.setAttribute('aria-label',btn.dataset.pause);title();timer=setInterval(title,30000)
+      }).catch(function(){window.open(document.querySelector('.rapp').href,'_blank')})}
+      else{a.pause();a.removeAttribute('src');a.load();r.classList.remove('on');ico.textContent='▶';btn.setAttribute('aria-label',btn.dataset.play);clearInterval(timer)}
+    });
+  }
+  var T={de:{ok:'Fast geschafft: Bitte bestätige die Anmeldung in der E-Mail, die wir dir gerade geschickt haben.',bad:'Bitte gib eine gültige E-Mail-Adresse ein.',err:'Das hat nicht geklappt. Bitte versuch es später noch einmal.',wait:'Wird gesendet …'},
+         en:{ok:'Almost done: please confirm your subscription in the email we just sent you.',bad:'Please enter a valid email address.',err:'That did not work. Please try again later.',wait:'Sending …'}};
+  var t=T[lang]||T.en,opened=Date.now();
+  document.querySelectorAll('.nlform').forEach(function(f){f.addEventListener('submit',function(e){
+    e.preventDefault();var m=f.querySelector('.fmsg'),em=f.email.value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){m.className='fmsg small err';m.textContent=t.bad;return}
+    m.className='fmsg small';m.textContent=t.wait;
+    fetch('/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:'newsletter',email:em,lang:lang,website:f.website.value,elapsed:Date.now()-opened})})
+      .then(function(x){return x.json().then(function(d){return{s:x.status,d:d}})})
+      .then(function(o){if(o.d.ok){m.className='fmsg small good';m.textContent=t.ok;f.reset()}else{m.className='fmsg small err';m.textContent=o.s===400?t.bad:t.err}})
+      .catch(function(){m.className='fmsg small err';m.textContent=t.err});
+  })});
+})();
