@@ -208,6 +208,25 @@ def radio_btn():
 </div>'''
 
 
+def weather_block():
+    return f'''<section id="wetter"><div class="wrap">
+<div class="head"><span class="eyebrow">{tx('Wetter & Gezeiten', 'Weather & tides')}</span><h2>{tx('Wie wird das Wetter, <em>wann ist Flut?</em>', 'What is the weather doing, <em>when is high tide?</em>')}</h2>
+<p class="lead">{tx('Die Vorhersage für die nächsten sieben Tage und Ebbe und Flut an der West- und Ostküste. Wird laufend aktualisiert.', 'The forecast for the next seven days and the tides on the west and east coast. Updated continuously.')}</p></div>
+<div class="wx" data-wx data-lang="{L}">
+<div class="wx-now card"><div class="wx-big"><span class="wx-ico" data-k="ico">⛅</span><b data-k="temp">–</b></div>
+<ul class="wx-facts"><li>{tx('Gefühlt', 'Feels like')} <b data-k="feels">–</b></li><li>{tx('Luftfeuchte', 'Humidity')} <b data-k="hum">–</b></li><li>{tx('Wind', 'Wind')} <b data-k="wind">–</b></li><li>{tx('Meer', 'Sea')} <b data-k="sea">–</b></li><li>{tx('Sonne', 'Sun')} <b data-k="sun">–</b></li></ul>
+<p class="small muted" data-k="upd">{tx('Wird geladen …', 'Loading …')}</p></div>
+<div class="wx-days" data-k="days"></div>
+</div>
+<div class="grid g2 wx-tides" style="margin-top:22px">
+<div class="card"><h3>{tx('Gezeiten Westküste', 'Tides west coast')}</h3><p class="small muted">{tx('Stone Town, Fumba, Nungwi', 'Stone Town, Fumba, Nungwi')}</p><div data-k="tw"></div></div>
+<div class="card"><h3>{tx('Gezeiten Ostküste', 'Tides east coast')}</h3><p class="small muted">{tx('Paje, Jambiani, Michamvi', 'Paje, Jambiani, Michamvi')}</p><div data-k="te"></div></div>
+</div>
+<div class="note">{tx('<b>Ebbe an der Ostküste:</b> In Paje und Jambiani zieht sich das Meer bei Niedrigwasser weit zurück. Zum Baden und Kiten plant man am besten die Stunden rund um Hochwasser ein. Bei Vollmond und Neumond (Springtide) ist der Unterschied am größten.', '<b>Low tide on the east coast:</b> in Paje and Jambiani the sea pulls back a long way at low tide. For swimming and kiting, plan the hours around high tide. The difference is largest at full and new moon (spring tide).')}</div>
+<p class="small muted" style="margin-top:1rem">{tx('Wetterdaten: <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0). Gezeiten sind Modellwerte, etwa ±15 Minuten genau, nicht für die Navigation. Höhen in Metern über oder unter Mittelwasser. Mehr Wetter und Nachrichten im', 'Weather data: <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0). Tides are model values, accurate to about ±15 minutes, not for navigation. Heights in metres above or below mean sea level. More weather and news on')} <a href="{RADIO}">Fumba Town Radio</a>.</p>
+</div></section>'''
+
+
 def fmt_date(ymd):
     try:
         y, m, d = ymd.split("-")
@@ -429,7 +448,7 @@ def p_reisen(d, c):
 
 <section id="reisezeit"><div class="wrap">
 <div class="head"><span class="eyebrow">{tx('Wetter & Reisezeit', 'Weather & season')}</span><h2>{tx('Wann ist die <em>beste Zeit</em>?', 'When is the <em>best time</em>?')}</h2>
-<p class="lead">{tx('Rund 27 °C im Jahresmittel. Zwei Regenzeiten bestimmen, wann du am meisten Sonne hast.', 'Around 27 °C on average. Two rainy seasons decide when you get the most sun.')}</p></div>
+<p class="lead">{tx('Rund 27 °C im Jahresmittel. Zwei Regenzeiten bestimmen, wann du am meisten Sonne hast.', 'Around 27 °C on average. Two rainy seasons decide when you get the most sun.')} <a href="{url('leben', 'wetter')}">{tx('Aktuelles Wetter und Gezeiten →', 'Current weather and tides →')}</a></p></div>
 <div class="months rv">{mh}</div>
 <div class="legend"><span><i style="background:#f6d9a8"></i>{tx('Trockenzeit', 'Dry season')}</span><span><i style="background:#bfdde2"></i>{tx('Regenzeit', 'Rainy season')}</span><span><i style="background:#e8e2cf"></i>{tx('Übergang', 'Transition')}</span><span>{tx('Typische Tageshöchsttemperatur in °C', 'Typical daily high in °C')}</span></div>
 <div class="grid g2" style="margin-top:2rem">
@@ -654,6 +673,7 @@ def p_leben(d, c):
 <div class="grid g3 entries">{ve('darajani')}{ve('kwetu-kwetu')}{ve('lieferdienste')}{ve('zanzibar-coffee-house')}{ve('amore-mio')}{ve('whatsapp-supermarkt-fumba')}</div>
 <div class="btn-row"><a class="btn btn-primary" href="{url('verzeichnis')}">{tx('Ganzes Verzeichnis', 'Whole directory')}</a><a class="btn btn-line" href="{url('verzeichnis', 'tipp')}">{tx('Tipp einsenden', 'Submit a tip')}</a></div>
 </div></section>
+''' + weather_block() + f'''
 
 <section id="recht" class="band"><div class="wrap">
 <div class="head"><span class="eyebrow">{tx('Recht & Behörden', 'Legal & authorities')}</span><h2>{tx('Recht & <em>Behörden</em>', 'Legal & <em>authorities</em>')}</h2>
