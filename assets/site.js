@@ -138,9 +138,9 @@
     q('days').innerHTML=d.days.map(function(x,i){var v=wc(x.code);
       return '<div class="wx-day"><b>'+day(x.date,i)+'</b><span class="wx-ico" title="'+v.txt+'">'+v.ico+'</span>'+
         '<span class="wx-t">'+n(x.tmax)+'° <i>'+n(x.tmin)+'°</i></span>'+
-        '<span>💧 '+n(x.rainProb)+' %'+(x.rain?' · '+n(x.rain,1)+' mm':'')+'</span>'+
+        '<span title="'+n(x.rain,1)+' mm">💧 '+n(x.rainProb)+' %</span>'+
         '<span>💨 '+n(x.wind)+' '+dir(x.windDir)+'</span>'+
-        '<span>UV '+n(x.uv)+' · 🌊 '+n(x.waves,1)+' m</span></div>'}).join('');
+        '<span>UV '+n(x.uv)+'</span><span>🌊 '+n(x.waves,1)+' m</span></div>'}).join('');
     q('tw').innerHTML=tides(d.tides.west,d.days);q('te').innerHTML=tides(d.tides.east,d.days);
   }).catch(function(){q('upd').textContent=de?'Wetterdaten gerade nicht verfügbar.':'Weather data currently unavailable.'});
 })();
