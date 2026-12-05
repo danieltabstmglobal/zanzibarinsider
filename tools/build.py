@@ -223,7 +223,7 @@ def weather_block():
 <div class="card"><h3>{tx('Gezeiten Ostküste', 'Tides east coast')}</h3><p class="small muted">{tx('Paje, Jambiani, Michamvi', 'Paje, Jambiani, Michamvi')}</p><div data-k="te"></div></div>
 </div>
 <div class="note">{tx('<b>Ebbe an der Ostküste:</b> In Paje und Jambiani zieht sich das Meer bei Niedrigwasser weit zurück. Zum Baden und Kiten plant man am besten die Stunden rund um Hochwasser ein. Bei Vollmond und Neumond (Springtide) ist der Unterschied am größten.', '<b>Low tide on the east coast:</b> in Paje and Jambiani the sea pulls back a long way at low tide. For swimming and kiting, plan the hours around high tide. The difference is largest at full and new moon (spring tide).')}</div>
-<p class="small muted" style="margin-top:1rem">{tx('Wetterdaten: <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0). Gezeiten sind Modellwerte, etwa ±15 Minuten genau, nicht für die Navigation. Höhen in Metern über oder unter Mittelwasser. Mehr Wetter und Nachrichten im', 'Weather data: <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0). Tides are model values, accurate to about ±15 minutes, not for navigation. Heights in metres above or below mean sea level. More weather and news on')} <a href="{RADIO}">Fumba Town Radio</a>.</p>
+<p class="small muted" style="margin-top:1rem">{tx('Wetterdaten: <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0). Gezeiten sind Modellwerte, etwa ±15 Minuten genau, nicht für die Navigation. Höhen in Metern über oder unter Mittelwasser, Wind in km/h. Mehr Wetter und Nachrichten im', 'Weather data: <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0). Tides are model values, accurate to about ±15 minutes, not for navigation. Heights in metres above or below mean sea level, wind in km/h. More weather and news on')} <a href="{RADIO}">Fumba Town Radio</a>.</p>
 </div></section>'''
 
 
@@ -584,7 +584,7 @@ def p_leben(d, c):
     sl = "".join(f"<li>{tx(a, b)}</li>" for a, b in steps)
     body += f'''
 <nav class="subnav" aria-label="{tx('Seitenübersicht', 'On this page')}"><div class="wrap">
-<a href="#warum">{tx('Warum Sansibar', 'Why Zanzibar')}</a><a href="#aufenthalt">{tx('Aufenthalt', 'Residency')}</a><a href="#steuern">{tx('Steuern', 'Taxes')}</a><a href="#kosten">{tx('Kosten & Wohnen', 'Costs & housing')}</a><a href="#alltag">{tx('Alltag', 'Daily life')}</a><a href="#recht">{tx('Anwältin', 'Lawyer')}</a>
+<a href="#warum">{tx('Warum Sansibar', 'Why Zanzibar')}</a><a href="#aufenthalt">{tx('Aufenthalt', 'Residency')}</a><a href="#steuern">{tx('Steuern', 'Taxes')}</a><a href="#kosten">{tx('Kosten & Wohnen', 'Costs & housing')}</a><a href="#alltag">{tx('Alltag', 'Daily life')}</a><a href="#wetter">{tx('Wetter & Gezeiten', 'Weather & tides')}</a><a href="#recht">{tx('Anwältin', 'Lawyer')}</a>
 </div></nav>
 
 <section id="warum"><div class="wrap">
