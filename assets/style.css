@@ -333,3 +333,31 @@ details.cm-empty[open]{box-shadow:none}
 .tide .t{font-size:.9rem;white-space:nowrap}.tide .t.high{color:var(--sea);font-weight:700}.tide .t i{font-style:normal;color:var(--muted);font-weight:400;font-size:.8rem}
 @media(max-width:1000px){.wx{grid-template-columns:1fr}.wx-days{grid-template-columns:repeat(4,1fr)}}
 @media(max-width:620px){.wx-days{grid-template-columns:repeat(2,1fr)}.tide td{display:block}.tide .t{display:block}}
+/* Wetter-Kurzinfo in der Titelleiste, Gezeitenkurve, Radio-Meldungen */
+.btn-sm{padding:.55rem 1.1rem;font-size:.88rem}
+.wxpill{display:flex;align-items:center;gap:8px;margin-right:22px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#fff;text-decoration:none;font-size:.82rem;font-weight:700;white-space:nowrap}
+.wxpill[hidden]{display:none}
+.wxpill:hover{background:rgba(255,255,255,.22);color:#fff}
+.wxpill .wp-t{font-weight:500;color:rgba(255,255,255,.85)}
+.wxpill .wp-t:empty{display:none}
+.radio{margin-right:10px}
+@media(max-width:1380px){.wxpill .wp-t{display:none}}
+@media(max-width:860px){.wxpill{margin:0 4px 0 0;padding:6px 10px}}
+@media(max-width:420px){.radio{margin:0 6px 0 auto}.wxpill{margin:0}}
+.wx.noweek{grid-template-columns:1fr}
+.tide-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:.4rem}
+.tide-h h3{margin:0}.tnow{font-weight:700;color:var(--sea)}
+.tsvg{width:100%;max-width:640px;height:auto;display:block;margin:0 auto}
+.tsvg .water{fill:rgba(39,179,191,.22)}.tsvg .line{fill:none;stroke:var(--sea);stroke-width:2.4}
+.tsvg .now{stroke:var(--spice);stroke-width:2;stroke-dasharray:3 3}.tsvg .dot{fill:var(--sea-deep)}
+.tsvg text{font-size:10px;fill:var(--ink);font-weight:700}.tsvg text.sm{fill:var(--muted);font-weight:500;font-size:9px}
+.tsvg .swimz{fill:rgba(210,96,58,.12)}
+.tide-ev{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:center;margin-top:.6rem}
+.tide-ev div{font-size:.9rem;color:var(--ink-soft)}.tide-ev b{display:block;color:var(--ink);font-size:1.05rem}.tide-ev .past{opacity:.45}
+.swim{background:#fff7e6;border-left:4px solid var(--gold);padding:10px 14px;border-radius:0 var(--radius-sm) var(--radius-sm) 0;margin:.8rem 0 0;font-weight:600}
+.rn-bar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:1.2rem}
+.rn-chips{display:flex;gap:8px}
+.rn-list{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.rn{background:#fff;border:1px solid var(--line);border-radius:var(--radius-sm);padding:18px 20px}
+.rn h3{font-size:1.05rem;margin:.3rem 0 .4rem}.rn p{font-size:.95rem;color:var(--ink-soft)}
+@media(max-width:760px){.rn-list{grid-template-columns:1fr}}

@@ -21,6 +21,7 @@
 <button class="rplay" type="button" aria-label="Play Fumba Town Radio" data-play="Play Fumba Town Radio" data-pause="Pause radio"><span class="ri">▶</span></button>
 <a class="rtxt" href="https://fumbatownradio.app" title="Open the radio app"><b>Fumba Radio <i class="live">live</i></b><span class="rnp"></span></a>
 </div>
+<a class="wxpill" href="/en/living#wetter" hidden aria-label="Weather and tides"><span class="wp-w"></span><span class="wp-t"></span></a>
 <button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
 <nav class="nav"><a href="/en/">Home</a><a href="/en/travel">Travel</a><a href="/en/living" aria-current="page">Living here</a><a href="/en/directory">Directory</a><a href="/en/news">News</a><a href="/en/directory#tipp">Join in</a><span class="langs"><a href="/leben" hreflang="de" lang="de">DE</a><a href="/en/living" hreflang="en" lang="en" aria-current="true">EN</a></span></nav>
 </div></header>
@@ -150,19 +151,19 @@
 </div></section>
 <section id="wetter"><div class="wrap">
 <div class="head"><span class="eyebrow">Weather & tides</span><h2>What is the weather doing, <em>when is high tide?</em></h2>
-<p class="lead">The forecast for the next seven days and the tides on the west and east coast. Updated continuously.</p></div>
+<p class="lead">Current weather, tides and the forecast for the next days, the same data as on Fumba Town Radio.</p></div>
 <div class="wx" data-wx data-lang="en">
 <div class="wx-now card"><div class="wx-big"><span class="wx-ico" data-k="ico">⛅</span><b data-k="temp">–</b></div>
-<ul class="wx-facts"><li>Feels like <b data-k="feels">–</b></li><li>Humidity <b data-k="hum">–</b></li><li>Wind <b data-k="wind">–</b></li><li>Sea <b data-k="sea">–</b></li><li>Sun <b data-k="sun">–</b></li></ul>
+<ul class="wx-facts"><li>Today <b data-k="hl">–</b></li><li>Rain chance <b data-k="rain">–</b></li><li>Wind <b data-k="wind">–</b></li><li>Humidity <b data-k="hum">–</b></li><li>Sea <b data-k="sea">–</b></li><li>Waves up to <b data-k="waves">–</b></li><li>Sun <b data-k="sun">–</b></li></ul>
 <p class="small muted" data-k="upd">Loading …</p></div>
 <div class="wx-days" data-k="days"></div>
 </div>
-<div class="grid g2 wx-tides" style="margin-top:22px">
-<div class="card"><h3>Tides west coast</h3><p class="small muted">Stone Town, Fumba, Nungwi</p><div data-k="tw"></div></div>
-<div class="card"><h3>Tides east coast</h3><p class="small muted">Paje, Jambiani, Michamvi</p><div data-k="te"></div></div>
-</div>
-<div class="note"><b>Low tide on the east coast:</b> in Paje and Jambiani the sea pulls back a long way at low tide. For swimming and kiting, plan the hours around high tide. The difference is largest at full and new moon (spring tide).</div>
-<p class="small muted" style="margin-top:1rem">Weather data: <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0). Tides are model values, accurate to about ±15 minutes, not for navigation. Heights in metres above or below mean sea level, wind in km/h. More weather and news on <a href="https://fumbatownradio.app">Fumba Town Radio</a>.</p>
+<div class="card wx-tide" style="margin-top:22px"><div class="tide-h"><h3>🌊 Tides today</h3><span class="tnow" data-k="tnow"></span></div>
+<svg class="tsvg" data-k="tsvg" viewBox="0 0 340 120" role="img" aria-label="Tide curve for today"></svg>
+<div class="tide-ev" data-k="tev"></div><p class="swim" data-k="tswim" hidden></p>
+<p class="small muted" style="margin-top:.6rem" data-k="tmore"></p>
+<p class="small muted">Times for the coast near Fumba. On the east coast (Paje, Jambiani) they differ by only a few minutes. There the sea pulls back a long way at low tide, so plan swimming and kiting around high tide. Tides are model values, not for navigation. Always check the water before you swim.</p></div>
+<p class="small muted" style="margin-top:1rem">Sources: Fumba Town Radio, weather data from <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0). <a href="https://fumbatownradio.app">Fumba Town Radio</a>.</p>
 </div></section>
 
 <section id="recht" class="band"><div class="wrap">
