@@ -1,5 +1,5 @@
 {
-  "updated": "2026-10-12",
+  "updated": "2026-12-06",
   "categories": [
     {
       "id": "unterkunft",
@@ -63,16 +63,102 @@
       "name": "The Soul Zanzibar Beach Hotel and Spa",
       "status": "partner",
       "loc": {
-        "de": "Sansibar (nicht zu verwechseln mit The SOUL in Paje)",
-        "en": "Zanzibar (not to be confused with The SOUL in Paje)"
+        "de": "Ostküste (nicht zu verwechseln mit The SOUL in Paje)",
+        "en": "East coast (not to be confused with The SOUL in Paje)"
       },
       "phone": "+255 775 600 900",
       "text": {
-        "de": "Unser Tipp für Urlaub oder zum Verlängern, aber auch für alle, die in Fumba Town oder anderswo auf der Insel leben und einmal einen schönen anderen Ort besuchen möchten. Ansprechpartnerin ist Jola, die Managerin des Hotels. Anruf oder WhatsApp.",
-        "en": "Our tip for a holiday or an extension, and also for anyone living in Fumba Town or elsewhere on the island who wants to visit a different, beautiful place. Your contact is Jola, the hotel's manager. Call or WhatsApp."
+        "de": "Wunderschöne, kleine Anlage direkt am Strand mit feinem, fast weißem Sand, zum Barfußlaufen. Die ruhige Lage sorgt für echte Entspannung. Unser Tipp für Urlaub oder zum Verlängern, aber auch für alle, die in Fumba Town oder anderswo auf der Insel leben und einmal einen anderen schönen Ort besuchen möchten. Ansprechpartnerin ist Jola, die Managerin des Hotels. Anruf oder WhatsApp.",
+        "en": "Beautiful, small property right on the beach with fine, almost white sand, made for walking barefoot. The quiet location brings real relaxation. Our tip for a holiday or an extension, and also for anyone living in Fumba Town or elsewhere on the island who wants to visit another beautiful place. Your contact is Jola, the hotel's manager. Call or WhatsApp."
       },
       "source": "FumbaTown Agency",
-      "updated": "2026-10"
+      "updated": "2026-10",
+      "url": "https://www.thesoulzanzibar.com/"
+    },
+    {
+      "id": "aqua-beach-resort",
+      "name": "Aqua Beach Resort",
+      "loc": {
+        "de": "Ostküste",
+        "en": "East coast"
+      },
+      "url": "https://aqua-beach-resort.com/",
+      "text": {
+        "de": "Ruhe in idyllischer Lage direkt am Meer. Das Resort legt Wert auf Nachhaltigkeit und bietet stilvolle Zimmer, ein Restaurant mit Meerblick und einen Infinity-Pool. Besonders: die Beachfront-Villen, nur wenige Schritte vom Wasser entfernt.",
+        "en": "Peace in an idyllic spot right on the sea. The resort values sustainability and offers stylish rooms, a restaurant with sea views and an infinity pool. Special mention: the beachfront villas, only a few steps from the water."
+      },
+      "cat": "unterkunft",
+      "status": "unverified",
+      "source": "Empfehlungsliste FumbaTown Agency",
+      "updated": "2026-12"
+    },
+    {
+      "id": "oleza-hotel",
+      "name": "Oleza Hotel",
+      "loc": {
+        "de": "Michamvi, Ostküste",
+        "en": "Michamvi, east coast"
+      },
+      "url": "https://olezahotel.com/",
+      "text": {
+        "de": "Charmantes Boutique-Hotel, bekannt für herzlichen Service, mit Pool, in der Nähe von Strand und Ortszentrum. Das Restaurant gilt als bestes Seafood- und Grillrestaurant in Michamvi, dazu Live-Musik, Masai-Shows und internationale Küche. Gut für einen entspannten, aber aktiven Urlaub.",
+        "en": "Charming boutique hotel known for warm service, with a pool, close to the beach and the village centre. Its restaurant is regarded as the best seafood and grill place in Michamvi, plus live music, Maasai shows and international cuisine. Good for a relaxed but active holiday."
+      },
+      "cat": "unterkunft",
+      "status": "unverified",
+      "source": "Empfehlungsliste FumbaTown Agency",
+      "updated": "2026-12"
+    },
+    {
+      "id": "new-teddys",
+      "name": "New Teddy's on the Beach",
+      "loc": {
+        "de": "Ostküste",
+        "en": "East coast"
+      },
+      "url": "https://www.booking.com/hotel/tz/new-teddy-39-s-on-the-beach.html",
+      "text": {
+        "de": "Einfaches, charmantes Strandhotel mit lässigem Komfort und echter Inselatmosphäre. Gemütliche Bungalows, eine einladende Bar und direkter Strandzugang. Ein Pluspunkt für alle, die sich mit Englisch schwertun: Die Inhaberin spricht Deutsch.",
+        "en": "Simple, charming beach hotel with relaxed comfort and an authentic island feel. Cosy bungalows, a welcoming bar and direct beach access. A plus if English is not your strong side: the owner speaks German."
+      },
+      "cat": "unterkunft",
+      "status": "unverified",
+      "source": "Empfehlungsliste FumbaTown Agency",
+      "updated": "2026-12"
+    },
+    {
+      "id": "sea-cliff-resort",
+      "name": "Sea Cliff Resort & Spa",
+      "loc": {
+        "de": "Westküste",
+        "en": "West coast"
+      },
+      "url": "https://www.booking.com/hotel/tz/sea-cliff-resort-amp-spa.html",
+      "text": {
+        "de": "Luxuriöses Resort für Erholungssuchende und Golfer: elegante Zimmer und Suiten, Vollpension-Optionen, Infinity-Pools, ein Spa und ein hoteleigener Golfplatz mit Meerblick.",
+        "en": "Luxury resort for those seeking rest and for golfers: elegant rooms and suites, full-board options, infinity pools, a spa and an on-site golf course with sea views."
+      },
+      "cat": "unterkunft",
+      "status": "unverified",
+      "source": "Empfehlungsliste FumbaTown Agency",
+      "updated": "2026-12"
+    },
+    {
+      "id": "riu-palace-nungwi",
+      "name": "Riu Palace Zanzibar (Nungwi)",
+      "loc": {
+        "de": "Nungwi, Nordwestküste",
+        "en": "Nungwi, north-west coast"
+      },
+      "url": "https://www.booking.com/hotel/tz/hideaway-of-nungwi-resort-amp-spa.html",
+      "text": {
+        "de": "Exklusives Adults-only-Resort mit Luxus und Privatsphäre: All-inclusive-Optionen, private Villen mit Pool, Spa-Bereich und direkte Strandlage. Passend für romantische Auszeiten.",
+        "en": "Exclusive adults-only resort with luxury and privacy: all-inclusive options, private villas with pools, a spa area and direct beach access. Suits romantic getaways."
+      },
+      "cat": "unterkunft",
+      "status": "unverified",
+      "source": "Empfehlungsliste FumbaTown Agency",
+      "updated": "2026-12"
     },
     {
       "id": "kibabu-cars",

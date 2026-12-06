@@ -525,11 +525,13 @@ def p_reisen(d, c):
 <div class="note">{tx('Nummern ändern sich. Speichere vor der Reise Nummer und Adresse deiner Unterkunft sowie die Hotline deiner Auslandskrankenversicherung offline.', 'Numbers change. Before the trip save the address and number of your accommodation and the hotline of your travel health insurance offline.')}</div>
 </div></section>
 
-<section id="auszeit"><div class="wrap"><div class="split">
-<div class="rv"><span class="eyebrow">{tx('Übernachten & Auszeit', 'Stays & getaways')}</span><h2>{tx('Mal <em>woanders</em> aufwachen', 'Wake up <em>somewhere else</em>')}</h2>
-<p class="lead">{tx('Zum Verlängern des Urlaubs, für ein Wochenende oder wenn du in Fumba Town lebst und einen anderen schönen Ort auf der Insel besuchen willst.', 'To extend your holiday, for a weekend, or when you live in Fumba Town and want to visit another beautiful place on the island.')}</p></div>
-<div class="entries rv">{ve('soul-beach-hotel')}</div>
-</div></div></section>
+<section id="auszeit"><div class="wrap">
+<div class="head"><span class="eyebrow">{tx('Übernachten & Auszeit', 'Stays & getaways')}</span><h2>{tx('Wo es sich <em>gut wohnen</em> lässt', 'Where to <em>stay well</em>')}</h2>
+<p class="lead">{tx('Eine Auswahl an Unterkünften an der Ost- und Westküste, zum Urlauben, zum Verlängern oder wenn du in Fumba Town lebst und einen anderen schönen Ort auf der Insel besuchen willst.', 'A selection of places to stay on the east and west coast, for a holiday, to extend it, or when you live in Fumba Town and want to visit another beautiful place on the island.')}</p></div>
+<div class="grid g3 entries">{ve('soul-beach-hotel')}{ve('aqua-beach-resort')}{ve('oleza-hotel')}{ve('new-teddys')}{ve('sea-cliff-resort')}{ve('riu-palace-nungwi')}</div>
+<div class="note">{tx('Schau dir die Fotos der Hotels und Zimmer und die Bewertungen auf Buchungsportalen wie Booking.com an, damit die Unterkunft zu deinen Vorstellungen passt.', 'Look at the photos of the hotels and rooms and read the reviews on booking portals such as Booking.com, so the place suits what you have in mind.')}</div>
+<div class="btn-row"><a class="btn btn-line" href="{url('verzeichnis')}?c=unterkunft">{tx('Alle Unterkünfte im Verzeichnis', 'All stays in the directory')}</a><a class="btn btn-line" href="{url('verzeichnis', 'tipp')}">{tx('Unterkunft empfehlen', 'Recommend a place')}</a></div>
+</div></section>
 
 <section id="anreise" class="band"><div class="wrap">
 <div class="head"><span class="eyebrow">{tx('Anreise', 'Getting here')}</span><h2>{tx('So kommst du <em>auf die Insel</em>', 'How to get <em>to the island</em>')}</h2>
