@@ -1,0 +1,173 @@
+{
+  "_info": "Insider-News. Neueste zuerst wird beim Build sortiert. Felder: id (= URL /news/<id>), date YYYY-MM-DD, cat reisen|leben|wirtschaft, title/teaser/body/tip je {de,en}, body = Absätze, sources [{name,url}], radio true = auch im Fumba Town Radio gelaufen.",
+  "cats": {
+    "reisen": {"de": "Reisen", "en": "Travel"},
+    "leben": {"de": "Leben", "en": "Living"},
+    "wirtschaft": {"de": "Wirtschaft", "en": "Business"}
+  },
+  "items": [
+    {
+      "id": "2026-12-nungwi-brand",
+      "date": "2026-12-05",
+      "cat": "reisen",
+      "title": {
+        "de": "Brand in Nungwi: sechs Hotels beschädigt, der Rest der Insel läuft normal",
+        "en": "Fire in Nungwi: six hotels damaged, the rest of the island is running normally"
+      },
+      "teaser": {
+        "de": "Am 21. November hat ein Feuer an der Nordspitze sechs Hotels beschädigt, rund 180 Gäste wurden in Sicherheit gebracht. Was Reisende jetzt wissen sollten.",
+        "en": "On 21 November a fire on the northern tip damaged six hotels and around 180 guests were evacuated. What travellers should know now."
+      },
+      "body": {
+        "de": [
+          "Am Samstag, 21. November, brach am frühen Nachmittag in Nungwi im Norden Sansibars ein Feuer aus. Nach Medienberichten wurden sechs Hotels sowie einige Restaurants und Geschäfte in der Umgebung beschädigt. Rund 180 Gäste wurden evakuiert. Zu Verletzten gibt es unterschiedliche Angaben.",
+          "Die Ursache wird noch untersucht. Erste Angaben des Tourismusministeriums deuten auf einen Backofen hin. Die Behörden haben Brandschutzprüfungen in Nungwi angeordnet, besonders für Häuser mit Holz- und Makutidächern.",
+          "Laut Behörden und Tourismusverband sind die Schäden örtlich begrenzt. Hotels, Transfers und Ausflüge auf dem Rest der Insel laufen normal."
+        ],
+        "en": [
+          "On Saturday, 21 November, a fire broke out in the early afternoon in Nungwi in the north of Zanzibar. According to media reports, six hotels and several restaurants and shops nearby were damaged. Around 180 guests were evacuated. Reports on injuries differ.",
+          "The cause is still under investigation. Preliminary findings from the tourism ministry point to a bread oven. The authorities have ordered fire safety inspections across Nungwi, especially for buildings with wooden and makuti thatched roofs.",
+          "According to the authorities and the tourism association, the damage is local. Hotels, transfers and excursions on the rest of the island are operating normally."
+        ]
+      },
+      "tip": {
+        "de": "Wer in Nungwi gebucht hat, fragt am besten direkt beim Hotel nach, ob es betroffen ist. Allgemein gilt: Beim Einchecken kurz nach Fluchtwegen und Feuerlöschern schauen, gerade in Unterkünften mit Strohdach.",
+        "en": "If you have booked in Nungwi, ask your hotel directly whether it is affected. In general: when checking in, take a quick look at escape routes and fire extinguishers, especially in places with thatched roofs."
+      },
+      "sources": [
+        {"name": "Africanews", "url": "https://www.africanews.com/2026/11/23/tanzania-towering-flames-engulf-beachfront-hotels-in-zanzibar/"},
+        {"name": "FTN News", "url": "https://ftnnews.com/travel-news/accommodation/zanzibar-hotel-fire-2026/"}
+      ],
+      "radio": false
+    },
+    {
+      "id": "2026-12-pflichtversicherung",
+      "date": "2026-12-05",
+      "cat": "reisen",
+      "title": {
+        "de": "Pflichtversicherung: jetzt auch auf dem Festland, aber nur einmal zahlen",
+        "en": "Mandatory insurance: now on the mainland too, but you only pay once"
+      },
+      "teaser": {
+        "de": "Seit 1. Oktober 2026 verlangt auch das tansanische Festland eine staatliche Reiseversicherung. Wer Safari und Sansibar kombiniert, braucht trotzdem nur eine Police.",
+        "en": "Since 1 October 2026 mainland Tanzania also requires a state travel insurance. If you combine a safari with Zanzibar, you still only need one policy."
+      },
+      "body": {
+        "de": [
+          "Auf Sansibar ist die Reiseversicherung der Zanzibar Insurance Corporation (ZIC) schon seit Oktober 2024 Pflicht. Seit dem 1. Oktober 2026 gilt eine ähnliche Regel für das Festland: Dort ist eine Police der National Insurance Corporation (NIC) vorgeschrieben.",
+          "Welche Police man braucht, hängt laut Berichten vom ersten Einreiseort ab. Wer zuerst auf dem Festland landet, etwa in Kilimanjaro oder Dar es Salaam, schließt die NIC-Police ab. Wer zuerst auf Sansibar landet, die ZIC-Police. Die ZIC hat Anfang Oktober klargestellt, dass Reisende nicht doppelt zahlen sollen, nur weil sie beide Ziele besuchen.",
+          "Der Preis liegt nach übereinstimmenden Angaben bei etwa 44 USD pro Erwachsenem, für Kinder günstiger."
+        ],
+        "en": [
+          "On Zanzibar the travel insurance of the Zanzibar Insurance Corporation (ZIC) has been mandatory since October 2024. Since 1 October 2026 a similar rule applies to the mainland, where a policy from the National Insurance Corporation (NIC) is required.",
+          "According to reports, the policy you need depends on where you first enter. If you land on the mainland first, for example in Kilimanjaro or Dar es Salaam, you take the NIC policy. If you land on Zanzibar first, the ZIC policy. In early October ZIC clarified that travellers should not pay twice just because they visit both destinations.",
+          "Sources consistently put the price at about 44 USD per adult, less for children."
+        ]
+      },
+      "tip": {
+        "de": "Bei einer Kombireise aus Safari und Strand: die Police des ersten Einreiseorts abschließen und den Nachweis ausgedruckt oder offline dabeihaben. Die Pflichtversicherung ersetzt keine private Auslandskrankenversicherung mit Rücktransport. Vor dem Abflug die aktuellen Angaben beim Versicherer prüfen, Details können sich ändern.",
+        "en": "For a combined safari and beach trip: take the policy of your first point of entry and carry the proof printed or offline. The mandatory insurance does not replace private travel health insurance with repatriation. Check the current details with the insurer before you fly, as they can change."
+      },
+      "sources": [
+        {"name": "VisasNews", "url": "https://visasnews.com/en/tanzanias-mandatory-travel-insurance-requirement-takes-effect/"},
+        {"name": "Travel Tomorrow", "url": "https://traveltomorrow.com/tanzania-and-zanzibar-now-require-travellers-to-take-out-mandatory-state-insurance/"}
+      ],
+      "radio": false
+    },
+    {
+      "id": "2026-12-neue-schnellfaehre",
+      "date": "2026-12-05",
+      "cat": "reisen",
+      "title": {
+        "de": "Neue Schnellfähre für Dar es Salaam und Pemba ab Mitte Dezember",
+        "en": "New fast ferry for Dar es Salaam and Pemba from mid-December"
+      },
+      "teaser": {
+        "de": "Zan Fast Ferries bringt mit der „Zanzibar 4“ einen weiteren Katamaran mit rund 600 Plätzen. Er soll ab Mitte Dezember fahren.",
+        "en": "With the Zanzibar 4, Zan Fast Ferries is adding another catamaran with around 600 seats. It is due to start in mid-December."
+      },
+      "body": {
+        "de": [
+          "Die „Zanzibar 4“ ist auf dem Weg nach Tansania. Laut dem Fachmagazin Baird Maritime hat der Katamaran rund 600 Plätze und fährt bis zu 32 Knoten. Es ist das vierte Schiff dieser Bauart für Zan Fast Ferries.",
+          "Eingesetzt werden soll die Fähre zwischen Dar es Salaam und Sansibar sowie zwischen Sansibar und Mkoani auf Pemba. Der Schiffsdesigner CoCo Yachts rechnet mit dem Start des Linienbetriebs Mitte Dezember 2026."
+        ],
+        "en": [
+          "The Zanzibar 4 is on its way to Tanzania. According to the trade magazine Baird Maritime, the catamaran has around 600 seats and a top speed of 32 knots. It is the fourth vessel of this design for Zan Fast Ferries.",
+          "The ferry is to run between Dar es Salaam and Zanzibar and between Zanzibar and Mkoani on Pemba. The designer CoCo Yachts expects scheduled service to start in mid-December 2026."
+        ]
+      },
+      "tip": {
+        "de": "Rund um Weihnachten sind die Fähren voll. Mehr Plätze helfen, trotzdem Tickets früh kaufen, und zwar nur am offiziellen Schalter oder online beim Anbieter. Pemba wird mit der neuen Verbindung als Ausflug leichter erreichbar.",
+        "en": "Ferries are full around Christmas. More seats help, but still buy tickets early, and only at the official counter or online from the operator. The new link also makes Pemba easier to reach for a side trip."
+      },
+      "sources": [
+        {"name": "Baird Maritime", "url": "https://www.bairdmaritime.com/passenger/ferry/zanzibar-4-ferry-delivery-tanzania"}
+      ],
+      "radio": true
+    },
+    {
+      "id": "2026-12-british-airways-2027",
+      "date": "2026-12-05",
+      "cat": "reisen",
+      "title": {
+        "de": "British Airways fliegt ab Mai 2027 nach Sansibar",
+        "en": "British Airways to fly to Zanzibar from May 2027"
+      },
+      "teaser": {
+        "de": "Dreimal pro Woche ab London-Gatwick, hin über Kilimanjaro und nonstop zurück. Für Gäste aus Europa ist das eine weitere Umsteigeverbindung.",
+        "en": "Three times a week from London Gatwick, outbound via Kilimanjaro and nonstop on the way back. Another connection for guests from Europe."
+      },
+      "body": {
+        "de": [
+          "British Airways hat eine Saisonverbindung London-Gatwick, Kilimanjaro, Sansibar angekündigt. Geflogen wird laut Berichten von Ende Mai bis 31. Oktober 2027, dreimal pro Woche mit einer Boeing 777. Hin geht es über Kilimanjaro, zurück nonstop ab Sansibar.",
+          "Die Berichte nennen leicht unterschiedliche Starttermine (27. oder 29. Mai) und Wochentage. Verbindlich ist, was British Airways bei der Buchung anzeigt."
+        ],
+        "en": [
+          "British Airways has announced a seasonal route London Gatwick, Kilimanjaro, Zanzibar. According to reports it runs from late May to 31 October 2027, three times a week with a Boeing 777. Outbound flights stop in Kilimanjaro, the return is nonstop from Zanzibar.",
+          "Reports give slightly different start dates (27 or 29 May) and weekdays. What British Airways shows at booking is what counts."
+        ]
+      },
+      "tip": {
+        "de": "Für Reisende aus dem deutschsprachigen Raum ist das vor allem eine Umsteigeoption über London, praktisch für eine Kombination aus Safari am Kilimanjaro und Strand auf Sansibar.",
+        "en": "For travellers from continental Europe this is mainly a connection via London, handy for combining a safari near Kilimanjaro with the beach on Zanzibar."
+      },
+      "sources": [
+        {"name": "Traveling for Miles", "url": "https://travelingformiles.com/british-airways-is-adding-kilimanjaro-and-zanzibar-to-its-network-from-may-2027/"},
+        {"name": "Emerging Travel News", "url": "https://emergingtravel.news/british-airways-returns-to-tanzania-after-13-years-with-new-kilimanjaro-zanzibar-route/"}
+      ],
+      "radio": false
+    },
+    {
+      "id": "2026-12-besucherrekord",
+      "date": "2026-12-05",
+      "cat": "wirtschaft",
+      "title": {
+        "de": "Sansibar meldet Rekordzahlen bei Touristen",
+        "en": "Zanzibar reports record tourist numbers"
+      },
+      "teaser": {
+        "de": "Im August 2026 kamen über 124.000 internationale Gäste, 18 Prozent mehr als im Vorjahr. Mehr als die Hälfte kam aus Europa.",
+        "en": "In August 2026 more than 124,000 international visitors arrived, 18 per cent more than a year earlier. More than half came from Europe."
+      },
+      "body": {
+        "de": [
+          "Nach Angaben der Zanzibar Commission for Tourism reisten im August 2026 124.481 internationale Gäste nach Sansibar, rund 18 Prozent mehr als im August 2025. 58 Prozent von ihnen kamen aus Europa.",
+          "Schon der Juli war mit 107.801 Gästen der stärkste Juli, den die Statistik bisher kennt."
+        ],
+        "en": [
+          "According to the Zanzibar Commission for Tourism, 124,481 international visitors came to Zanzibar in August 2026, around 18 per cent more than in August 2025. 58 per cent of them came from Europe.",
+          "July had already been the strongest July on record, with 107,801 visitors."
+        ]
+      },
+      "tip": {
+        "de": "Für Reisende heißt das: In der Hochsaison früh buchen, vor allem an beliebten Stränden. Wer über eine Ferienwohnung als Kapitalanlage nachdenkt: Steigende Besucherzahlen sind ein wichtiges Signal, aber keine Garantie für Auslastung oder Rendite.",
+        "en": "For travellers this means: book early in high season, especially at popular beaches. If you are considering a holiday flat as an investment: rising visitor numbers are an important signal, but no guarantee of occupancy or returns."
+      },
+      "sources": [
+        {"name": "allAfrica / Daily News", "url": "https://allafrica.com/stories/202609100222.html"},
+        {"name": "The Citizen", "url": "https://www.thecitizen.co.tz/tanzania/zanzibar/zanzibar-makes-july-tourism-history-with-record-107-801-arrivals-5557592"}
+      ],
+      "radio": false
+    }
+  ]
+}

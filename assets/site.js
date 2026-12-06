@@ -2,7 +2,7 @@
   var h=document.querySelector('.site-header');
   var b=document.querySelector('.burger');
   var n=document.querySelector('.nav');
-  function onScroll(){h.classList.toggle('solid',window.scrollY>40)}
+  var noHero=!document.querySelector('.hero');function onScroll(){h.classList.toggle('solid',noHero||window.scrollY>40)}
   onScroll();window.addEventListener('scroll',onScroll,{passive:true});
   if(b&&n){b.addEventListener('click',function(){
     var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)
@@ -59,4 +59,88 @@
   if(tf)tf.addEventListener('submit',function(e){
     e.preventDefault();var d=new FormData(tf);
     send(tf,{type:'tipp',cat:d.get('cat'),name:d.get('name'),text:d.get('text'),contact:d.get('contact'),from:d.get('from'),website:d.get('website')})});
+})();
+
+/* Radio und Newsletter */
+(function(){
+  var lang=document.body.getAttribute('data-lang')||'de';
+  var r=document.querySelector('.radio');
+  if(r){
+    var btn=r.querySelector('.rplay'),ico=r.querySelector('.ri'),np=r.querySelector('.rnp'),a=null,timer=null;
+    function title(){fetch(r.dataset.np,{cache:'no-store'}).then(function(x){return x.json()}).then(function(d){
+      var s=d&&d.now_playing&&d.now_playing.song;if(s&&s.text)np.textContent=s.text}).catch(function(){})}
+    btn.addEventListener('click',function(){
+      if(!a){a=new Audio();a.preload='none'}
+      if(a.paused){a.src=r.dataset.stream+'?t='+Date.now();a.play().then(function(){
+        r.classList.add('on');ico.textContent='❚❚';btn.setAttribute('aria-label',btn.dataset.pause);title();timer=setInterval(title,30000)
+      }).catch(function(){window.open(r.dataset.app,'_blank')})}
+      else{a.pause();a.removeAttribute('src');a.load();r.classList.remove('on');ico.textContent='▶';btn.setAttribute('aria-label',btn.dataset.play);clearInterval(timer)}
+    });
+  }
+  var T={de:{ok:'Fast geschafft: Bitte bestätige die Anmeldung in der E-Mail, die wir dir gerade geschickt haben.',bad:'Bitte gib eine gültige E-Mail-Adresse ein.',err:'Das hat nicht geklappt. Bitte versuch es später noch einmal.',wait:'Wird gesendet …'},
+         en:{ok:'Almost done: please confirm your subscription in the email we just sent you.',bad:'Please enter a valid email address.',err:'That did not work. Please try again later.',wait:'Sending …'}};
+  var t=T[lang]||T.en,opened=Date.now();
+  document.querySelectorAll('.nlform').forEach(function(f){f.addEventListener('submit',function(e){
+    e.preventDefault();var m=f.querySelector('.fmsg'),em=f.email.value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){m.className='fmsg small err';m.textContent=t.bad;return}
+    m.className='fmsg small';m.textContent=t.wait;
+    fetch('/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:'newsletter',email:em,lang:lang,website:f.website.value,elapsed:Date.now()-opened})})
+      .then(function(x){return x.json().then(function(d){return{s:x.status,d:d}})})
+      .then(function(o){if(o.d.ok){m.className='fmsg small good';m.textContent=t.ok;f.reset()}else{m.className='fmsg small err';m.textContent=o.s===400?t.bad:t.err}})
+      .catch(function(){m.className='fmsg small err';m.textContent=t.err});
+  })});
+})();
+
+/* Wetter und Gezeiten */
+(function(){
+  var box=document.querySelector('[data-wx]');if(!box)return;
+  var de=box.dataset.lang==='de',sec=box.closest('section');
+  function q(k){return sec.querySelector('[data-k="'+k+'"]')}
+  var W=[[0,'☀️','Klar','Clear'],[1,'🌤️','Überwiegend sonnig','Mostly sunny'],[2,'⛅','Teils bewölkt','Partly cloudy'],[3,'☁️','Bewölkt','Cloudy'],[45,'🌫️','Dunst','Haze'],[48,'🌫️','Dunst','Haze'],
+    [51,'🌦️','Niesel','Drizzle'],[53,'🌦️','Niesel','Drizzle'],[55,'🌦️','Niesel','Drizzle'],[61,'🌧️','Leichter Regen','Light rain'],[63,'🌧️','Regen','Rain'],[65,'🌧️','Starker Regen','Heavy rain'],
+    [80,'🌦️','Schauer','Showers'],[81,'🌧️','Schauer','Showers'],[82,'⛈️','Starke Schauer','Heavy showers'],[95,'⛈️','Gewitter','Thunderstorm'],[96,'⛈️','Gewitter','Thunderstorm'],[99,'⛈️','Gewitter','Thunderstorm']];
+  function wc(c){var r=W[0];W.forEach(function(x){if(c>=x[0])r=x});return{ico:r[1],txt:de?r[2]:r[3]}}
+  var DIRS=de?['N','NO','O','SO','S','SW','W','NW']:['N','NE','E','SE','S','SW','W','NW'];
+  function dir(d){return DIRS[Math.round(((d%360)+360)%360/45)%8]}
+  function n(v,d){return v==null?'–':(Math.round(v*Math.pow(10,d||0))/Math.pow(10,d||0)).toLocaleString(de?'de-DE':'en-GB')}
+  function day(s,i){if(i===0)return de?'Heute':'Today';if(i===1)return de?'Morgen':'Tomorrow';
+    var d=new Date(s+'T12:00:00+03:00');return d.toLocaleDateString(de?'de-DE':'en-GB',{weekday:'short',day:'numeric',month:'numeric',timeZone:'Africa/Dar_es_Salaam'})}
+  function tides(list,days){
+    var by={};list.forEach(function(e){(by[e.date]=by[e.date]||[]).push(e)});
+    return '<table class="tbl tide"><tbody>'+days.slice(0,4).map(function(d,i){var es=by[d.date]||[];
+      return '<tr><th>'+day(d.date,i)+'</th><td>'+es.map(function(e){return '<span class="t '+e.kind+'">'+(e.kind==='high'?'▲ ':'▼ ')+e.time+' <i>'+(e.level>0?'+':'')+n(e.level,1)+' m</i></span>'}).join('')+'</td></tr>'}).join('')+'</tbody></table>'+
+      '<p class="small muted">▲ '+(de?'Hochwasser':'High tide')+' · ▼ '+(de?'Niedrigwasser':'Low tide')+'</p>'}
+  // Daten direkt von Open-Meteo (der Server von Vercel wird dort gedrosselt). Gezeiten aus dem Meeresspiegel-Modell,
+  // um 33 Minuten an die harmonische Gezeitentabelle für Sansibar angeglichen (wie im Fumba Town Radio).
+  var TZ='&timezone=Africa%2FDar_es_Salaam&forecast_days=7';
+  function get(u){return fetch(u).then(function(r){if(!r.ok)throw 0;return r.json()})}
+  function marine(lat,lon){return get('https://marine-api.open-meteo.com/v1/marine?latitude='+lat+'&longitude='+lon+TZ+'&cell_selection=sea&current=sea_surface_temperature&daily=wave_height_max&hourly=sea_level_height_msl')}
+  function ev(h){var o=[],t=h.time||[],l=h.sea_level_height_msl||[];
+    for(var i=1;i<l.length-1;i++){var a=l[i-1],b=l[i],c=l[i+1];if(a==null||b==null||c==null)continue;
+      var hi=b>a&&b>=c,lo=b<a&&b<=c;if(!hi&&!lo)continue;var den=a-2*b+c,off=den?Math.max(-.5,Math.min(.5,.5*(a-c)/den)):0;
+      var ms=new Date(t[i]+':00+03:00').getTime()+off*36e5+33*6e4,loc=new Date(ms+3*36e5).toISOString();
+      o.push({kind:hi?'high':'low',date:loc.slice(0,10),time:loc.slice(11,16),level:b-.25*(a-c)*off})}
+    return o}
+  Promise.all([
+    get('https://api.open-meteo.com/v1/forecast?latitude=-6.165&longitude=39.199'+TZ+'&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,wind_direction_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,wind_speed_10m_max,wind_direction_10m_dominant,uv_index_max,sunrise,sunset'),
+    marine(-6.30,39.20),marine(-6.27,39.56)
+  ]).then(function(r){var f=r[0],mw=r[1],me=r[2],D=f.daily,cu=f.current||{};
+    return {updated:cu.time,current:{temp:cu.temperature_2m,feels:cu.apparent_temperature,humidity:cu.relative_humidity_2m,code:cu.weather_code,wind:cu.wind_speed_10m,windDir:cu.wind_direction_10m,time:cu.time,sea:mw.current&&mw.current.sea_surface_temperature},
+      days:D.time.map(function(t,i){return{date:t,code:D.weather_code[i],tmax:D.temperature_2m_max[i],tmin:D.temperature_2m_min[i],rainProb:D.precipitation_probability_max[i],rain:D.precipitation_sum[i],wind:D.wind_speed_10m_max[i],windDir:D.wind_direction_10m_dominant[i],uv:D.uv_index_max[i],sunrise:(D.sunrise[i]||'').slice(11),sunset:(D.sunset[i]||'').slice(11),waves:mw.daily&&mw.daily.wave_height_max[i]}}),
+      tides:{west:ev(mw.hourly||{}),east:ev(me.hourly||{})}}
+  }).then(function(d){
+    var c=d.current,w=wc(c.code),t0=d.days[0]||{};
+    q('ico').textContent=w.ico;q('temp').textContent=n(c.temp)+' °C';
+    q('feels').textContent=n(c.feels)+' °C';q('hum').textContent=n(c.humidity)+' %';
+    q('wind').textContent=n(c.wind)+' km/h '+dir(c.windDir);q('sea').textContent=n(c.sea,1)+' °C';
+    q('sun').textContent='↑ '+(t0.sunrise||'–')+' · ↓ '+(t0.sunset||'–');
+    q('upd').textContent=w.txt+' · '+(de?'Stand ':'As of ')+(c.time||d.updated||'').slice(11,16)+(de?' Uhr':'')+' (Stone Town)';
+    q('days').innerHTML=d.days.map(function(x,i){var v=wc(x.code);
+      return '<div class="wx-day"><b>'+day(x.date,i)+'</b><span class="wx-ico" title="'+v.txt+'">'+v.ico+'</span>'+
+        '<span class="wx-t">'+n(x.tmax)+'° <i>'+n(x.tmin)+'°</i></span>'+
+        '<span title="'+n(x.rain,1)+' mm">💧 '+n(x.rainProb)+' %</span>'+
+        '<span>💨 '+n(x.wind)+' '+dir(x.windDir)+'</span>'+
+        '<span>UV '+n(x.uv)+'</span><span>🌊 '+n(x.waves,1)+' m</span></div>'}).join('');
+    q('tw').innerHTML=tides(d.tides.west,d.days);q('te').innerHTML=tides(d.tides.east,d.days);
+  }).catch(function(){q('upd').textContent=de?'Wetterdaten gerade nicht verfügbar.':'Weather data currently unavailable.'});
 })();
