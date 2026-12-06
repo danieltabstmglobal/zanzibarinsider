@@ -103,6 +103,7 @@ def header(cur):
     return f'''<header class="site-header"><div class="wrap">
 <a class="logo" href="{page_path('index', L)}">Zanzibar<span>Insider</span></a>
 {radio_btn()}
+<a class="wxpill" href="{url('leben', 'wetter')}" hidden aria-label="{tx('Wetter und Gezeiten', 'Weather and tides')}"><span class="wp-w"></span><span class="wp-t"></span></a>
 <button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
 <nav class="nav">{items}<span class="langs">{sw}</span></nav>
 </div></header>'''
@@ -211,19 +212,19 @@ def radio_btn():
 def weather_block():
     return f'''<section id="wetter"><div class="wrap">
 <div class="head"><span class="eyebrow">{tx('Wetter & Gezeiten', 'Weather & tides')}</span><h2>{tx('Wie wird das Wetter, <em>wann ist Flut?</em>', 'What is the weather doing, <em>when is high tide?</em>')}</h2>
-<p class="lead">{tx('Die Vorhersage für die nächsten sieben Tage und Ebbe und Flut an der West- und Ostküste. Wird laufend aktualisiert.', 'The forecast for the next seven days and the tides on the west and east coast. Updated continuously.')}</p></div>
+<p class="lead">{tx('Aktuelles Wetter, Ebbe und Flut und die Vorhersage für die nächsten Tage, dieselben Daten wie im Fumba Town Radio.', 'Current weather, tides and the forecast for the next days, the same data as on Fumba Town Radio.')}</p></div>
 <div class="wx" data-wx data-lang="{L}">
 <div class="wx-now card"><div class="wx-big"><span class="wx-ico" data-k="ico">⛅</span><b data-k="temp">–</b></div>
-<ul class="wx-facts"><li>{tx('Gefühlt', 'Feels like')} <b data-k="feels">–</b></li><li>{tx('Luftfeuchte', 'Humidity')} <b data-k="hum">–</b></li><li>{tx('Wind', 'Wind')} <b data-k="wind">–</b></li><li>{tx('Meer', 'Sea')} <b data-k="sea">–</b></li><li>{tx('Sonne', 'Sun')} <b data-k="sun">–</b></li></ul>
+<ul class="wx-facts"><li>{tx('Heute', 'Today')} <b data-k="hl">–</b></li><li>{tx('Regenrisiko', 'Rain chance')} <b data-k="rain">–</b></li><li>{tx('Wind', 'Wind')} <b data-k="wind">–</b></li><li>{tx('Luftfeuchte', 'Humidity')} <b data-k="hum">–</b></li><li>{tx('Meer', 'Sea')} <b data-k="sea">–</b></li><li>{tx('Wellen bis', 'Waves up to')} <b data-k="waves">–</b></li><li>{tx('Sonne', 'Sun')} <b data-k="sun">–</b></li></ul>
 <p class="small muted" data-k="upd">{tx('Wird geladen …', 'Loading …')}</p></div>
 <div class="wx-days" data-k="days"></div>
 </div>
-<div class="grid g2 wx-tides" style="margin-top:22px">
-<div class="card"><h3>{tx('Gezeiten Westküste', 'Tides west coast')}</h3><p class="small muted">{tx('Stone Town, Fumba, Nungwi', 'Stone Town, Fumba, Nungwi')}</p><div data-k="tw"></div></div>
-<div class="card"><h3>{tx('Gezeiten Ostküste', 'Tides east coast')}</h3><p class="small muted">{tx('Paje, Jambiani, Michamvi', 'Paje, Jambiani, Michamvi')}</p><div data-k="te"></div></div>
-</div>
-<div class="note">{tx('<b>Ebbe an der Ostküste:</b> In Paje und Jambiani zieht sich das Meer bei Niedrigwasser weit zurück. Zum Baden und Kiten plant man am besten die Stunden rund um Hochwasser ein. Bei Vollmond und Neumond (Springtide) ist der Unterschied am größten.', '<b>Low tide on the east coast:</b> in Paje and Jambiani the sea pulls back a long way at low tide. For swimming and kiting, plan the hours around high tide. The difference is largest at full and new moon (spring tide).')}</div>
-<p class="small muted" style="margin-top:1rem">{tx('Wetterdaten: <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0). Gezeiten sind Modellwerte, etwa ±15 Minuten genau, nicht für die Navigation. Höhen in Metern über oder unter Mittelwasser, Wind in km/h. Mehr Wetter und Nachrichten im', 'Weather data: <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0). Tides are model values, accurate to about ±15 minutes, not for navigation. Heights in metres above or below mean sea level, wind in km/h. More weather and news on')} <a href="{RADIO}">Fumba Town Radio</a>.</p>
+<div class="card wx-tide" style="margin-top:22px"><div class="tide-h"><h3>🌊 {tx('Gezeiten heute', 'Tides today')}</h3><span class="tnow" data-k="tnow"></span></div>
+<svg class="tsvg" data-k="tsvg" viewBox="0 0 340 120" role="img" aria-label="{tx('Gezeitenkurve für heute', 'Tide curve for today')}"></svg>
+<div class="tide-ev" data-k="tev"></div><p class="swim" data-k="tswim" hidden></p>
+<p class="small muted" style="margin-top:.6rem" data-k="tmore"></p>
+<p class="small muted">{tx('Zeiten für die Küste bei Fumba. An der Ostküste (Paje, Jambiani) weichen sie nur um wenige Minuten ab. Dort zieht sich das Meer bei Niedrigwasser weit zurück, zum Baden und Kiten plant man die Stunden um Hochwasser ein. Gezeiten sind Modellwerte, nicht für die Navigation. Vor dem Schwimmen immer das Wasser prüfen.', 'Times for the coast near Fumba. On the east coast (Paje, Jambiani) they differ by only a few minutes. There the sea pulls back a long way at low tide, so plan swimming and kiting around high tide. Tides are model values, not for navigation. Always check the water before you swim.')}</p></div>
+<p class="small muted" style="margin-top:1rem">{tx('Quellen: Fumba Town Radio, Wetterdaten von', 'Sources: Fumba Town Radio, weather data from')} <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0). <a href="{RADIO}">Fumba Town Radio</a>.</p>
 </div></section>'''
 
 
@@ -872,7 +873,16 @@ def p_news(d, c):
                 crumbs=crumbs("News"))
     body += f'''<section><div class="wrap">
 <div class="grid g3">{cards}</div>
-<p class="small muted" style="margin-top:2rem">{tx("Hinweis, Korrektur oder Thema für uns?", "A tip, correction or topic for us?")} <a href="mailto:{EDITORIAL_MAIL}?subject=News">{EDITORIAL_MAIL}</a> · <a href="{RADIO}">{tx("Nachrichten im Fumba Town Radio hören", "Listen to the news on Fumba Town Radio")}</a></p>
+</div></section>
+<section class="band" id="radio-news" data-rnews data-lang="{L}"><div class="wrap">
+<div class="head"><span class="eyebrow">{tx("Aus dem Fumba Town Radio", "From Fumba Town Radio")}</span><h2>{tx("Kurz gemeldet, <em>mehrmals täglich</em>", "In brief, <em>several times a day</em>")}</h2>
+<p class="lead">{tx("Dieselbe Recherche wie im Radio, hier zum Nachlesen: Meldungen aus Sansibar und Afrika mit Quellen. Die ausführlichen Meldungen mit Einordnung stehen oben.", "The same research as on the radio, to read here: news from Zanzibar and Africa with sources. The in-depth items with context are above.")}</p></div>
+<div class="rn-bar"><div class="rn-chips"><button type="button" class="chip on" data-cat="zanzibar">{tx("Sansibar", "Zanzibar")}</button><button type="button" class="chip" data-cat="africa">{tx("Afrika & Tansania", "Africa & Tanzania")}</button></div>
+<button type="button" class="btn btn-line btn-sm rn-play" hidden>▶ <span>{tx("Letzte Nachrichten anhören (Englisch)", "Listen to the latest news")}</span></button></div>
+<div class="rn-list" data-k="list"><p class="muted">{tx("Wird geladen …", "Loading …")}</p></div>
+</div></section>
+<section><div class="wrap">
+<p class="small muted" style="margin-top:0">{tx("Hinweis, Korrektur oder Thema für uns?", "A tip, correction or topic for us?")} <a href="mailto:{EDITORIAL_MAIL}?subject=News">{EDITORIAL_MAIL}</a> · <a href="{RADIO}">{tx("Nachrichten im Fumba Town Radio hören", "Listen to the news on Fumba Town Radio")}</a></p>
 </div></section>'''
     return (tx("Sansibar News: aktuelle Meldungen eingeordnet | Zanzibar Insider", "Zanzibar news, put into context | Zanzibar Insider"),
             tx("Aktuelle Nachrichten aus Sansibar mit Quelle und Einordnung: Reisen, Einreise, Leben und Wirtschaft auf der Insel.",

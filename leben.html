@@ -21,6 +21,7 @@
 <button class="rplay" type="button" aria-label="Fumba Town Radio abspielen" data-play="Fumba Town Radio abspielen" data-pause="Radio anhalten"><span class="ri">▶</span></button>
 <a class="rtxt" href="https://fumbatownradio.app" title="Radio-App öffnen"><b>Fumba Radio <i class="live">live</i></b><span class="rnp"></span></a>
 </div>
+<a class="wxpill" href="/leben#wetter" hidden aria-label="Wetter und Gezeiten"><span class="wp-w"></span><span class="wp-t"></span></a>
 <button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
 <nav class="nav"><a href="/">Start</a><a href="/reisen">Reisen</a><a href="/leben" aria-current="page">Leben auf Sansibar</a><a href="/verzeichnis">Verzeichnis</a><a href="/news">News</a><a href="/verzeichnis#tipp">Mitmachen</a><span class="langs"><a href="/leben" hreflang="de" lang="de" aria-current="true">DE</a><a href="/en/living" hreflang="en" lang="en">EN</a></span></nav>
 </div></header>
@@ -150,19 +151,19 @@
 </div></section>
 <section id="wetter"><div class="wrap">
 <div class="head"><span class="eyebrow">Wetter & Gezeiten</span><h2>Wie wird das Wetter, <em>wann ist Flut?</em></h2>
-<p class="lead">Die Vorhersage für die nächsten sieben Tage und Ebbe und Flut an der West- und Ostküste. Wird laufend aktualisiert.</p></div>
+<p class="lead">Aktuelles Wetter, Ebbe und Flut und die Vorhersage für die nächsten Tage, dieselben Daten wie im Fumba Town Radio.</p></div>
 <div class="wx" data-wx data-lang="de">
 <div class="wx-now card"><div class="wx-big"><span class="wx-ico" data-k="ico">⛅</span><b data-k="temp">–</b></div>
-<ul class="wx-facts"><li>Gefühlt <b data-k="feels">–</b></li><li>Luftfeuchte <b data-k="hum">–</b></li><li>Wind <b data-k="wind">–</b></li><li>Meer <b data-k="sea">–</b></li><li>Sonne <b data-k="sun">–</b></li></ul>
+<ul class="wx-facts"><li>Heute <b data-k="hl">–</b></li><li>Regenrisiko <b data-k="rain">–</b></li><li>Wind <b data-k="wind">–</b></li><li>Luftfeuchte <b data-k="hum">–</b></li><li>Meer <b data-k="sea">–</b></li><li>Wellen bis <b data-k="waves">–</b></li><li>Sonne <b data-k="sun">–</b></li></ul>
 <p class="small muted" data-k="upd">Wird geladen …</p></div>
 <div class="wx-days" data-k="days"></div>
 </div>
-<div class="grid g2 wx-tides" style="margin-top:22px">
-<div class="card"><h3>Gezeiten Westküste</h3><p class="small muted">Stone Town, Fumba, Nungwi</p><div data-k="tw"></div></div>
-<div class="card"><h3>Gezeiten Ostküste</h3><p class="small muted">Paje, Jambiani, Michamvi</p><div data-k="te"></div></div>
-</div>
-<div class="note"><b>Ebbe an der Ostküste:</b> In Paje und Jambiani zieht sich das Meer bei Niedrigwasser weit zurück. Zum Baden und Kiten plant man am besten die Stunden rund um Hochwasser ein. Bei Vollmond und Neumond (Springtide) ist der Unterschied am größten.</div>
-<p class="small muted" style="margin-top:1rem">Wetterdaten: <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0). Gezeiten sind Modellwerte, etwa ±15 Minuten genau, nicht für die Navigation. Höhen in Metern über oder unter Mittelwasser, Wind in km/h. Mehr Wetter und Nachrichten im <a href="https://fumbatownradio.app">Fumba Town Radio</a>.</p>
+<div class="card wx-tide" style="margin-top:22px"><div class="tide-h"><h3>🌊 Gezeiten heute</h3><span class="tnow" data-k="tnow"></span></div>
+<svg class="tsvg" data-k="tsvg" viewBox="0 0 340 120" role="img" aria-label="Gezeitenkurve für heute"></svg>
+<div class="tide-ev" data-k="tev"></div><p class="swim" data-k="tswim" hidden></p>
+<p class="small muted" style="margin-top:.6rem" data-k="tmore"></p>
+<p class="small muted">Zeiten für die Küste bei Fumba. An der Ostküste (Paje, Jambiani) weichen sie nur um wenige Minuten ab. Dort zieht sich das Meer bei Niedrigwasser weit zurück, zum Baden und Kiten plant man die Stunden um Hochwasser ein. Gezeiten sind Modellwerte, nicht für die Navigation. Vor dem Schwimmen immer das Wasser prüfen.</p></div>
+<p class="small muted" style="margin-top:1rem">Quellen: Fumba Town Radio, Wetterdaten von <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0). <a href="https://fumbatownradio.app">Fumba Town Radio</a>.</p>
 </div></section>
 
 <section id="recht" class="band"><div class="wrap">
