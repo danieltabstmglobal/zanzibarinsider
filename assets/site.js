@@ -144,3 +144,38 @@
     q('tw').innerHTML=tides(d.tides.west,d.days);q('te').innerHTML=tides(d.tides.east,d.days);
   }).catch(function(){q('upd').textContent=de?'Wetterdaten gerade nicht verfügbar.':'Weather data currently unavailable.'});
 })();
+
+/* The Food & Trip Seekers: Tipps live aus der Fumba-Town-Radio-App (gebaute Karten bleiben stehen, falls das Laden scheitert) */
+(function(){
+  var grid=document.querySelector('[data-seekers]'); if(!grid||!window.fetch)return;
+  var de=(document.body.getAttribute('data-lang')||'de')==='de', radio=grid.getAttribute('data-radio'), limit=+grid.getAttribute('data-limit')||0, kind='';
+  var TAGS={family:['👨‍👩‍👧','Familie & Kinder','Family & kids'],sunset:['🌅','Sonnenuntergang','Sunset'],beach:['🏖','Am Strand','On the beach'],seafood:['🐟','Fisch & Seafood','Seafood'],vegetarian:['🥗','Vegetarisch','Vegetarian'],breakfast:['☕','Frühstück & Kaffee','Breakfast & coffee'],romantic:['💛','Romantisch','Romantic'],swim:['🤿','Baden & Schnorcheln','Swimming & snorkelling'],nature:['🌿','Natur','Nature'],culture:['🏛','Kultur & Geschichte','Culture & history'],rainy:['☔','Bei Regen','Rainy day']};
+  function e(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function t(d,en){return de?d:en}
+  function card(x,air){
+    var title=(de&&x.title_de)||x.title, text=(de&&x.text_de)||x.text, note=(de&&x.note_de)||x.note, place=(de&&x.place_de)||x.place, hours=(de&&x.hours_de)||x.hours, links=[];
+    var ck=x.checked||x.at||''; if(de&&ck.length===10)ck=ck.slice(8,10)+'.'+ck.slice(5,7)+'.'+ck.slice(0,4);
+    if(x.maps)links.push('<a href="'+e(x.maps)+'" rel="noopener" target="_blank">📍 '+t('Karte','Map')+'</a>');
+    if(x.menu)links.push('<a href="'+e(x.menu)+'" rel="noopener" target="_blank">🍽 '+t('Speisekarte','Menu')+'</a>');
+    if(x.url)links.push('<a href="'+e(x.url)+'" rel="noopener" target="_blank">'+t('Mehr','More')+' →</a>');
+    links.push('<a href="'+radio+'/#seekers/'+e(x.id)+'" rel="noopener">'+t('In der Radio-App','In the radio app')+' →</a>');
+    var tags=(x.tags||[]).filter(function(k){return TAGS[k]}).map(function(k){return '<span>'+TAGS[k][0]+' '+(de?TAGS[k][1]:TAGS[k][2])+'</span>'}).join('');
+    var meta=(hours?'<li>🕒 '+e(hours)+'</li>':'')+(x.phone?'<li>📞 <a href="tel:'+e(x.phone.replace(/[^+0-9]/g,''))+'">'+e(x.phone)+'</a></li>':'');
+    return '<article class="skc in" data-kind="'+e(x.kind)+'">'+(x.img?'<img src="'+radio+'/seekers-img/'+e(x.img)+'" alt="" loading="lazy">':'')+'<div class="in">'
+      +(air?'<span class="skair">🎙 '+t('Heute im Radio um ','On the radio today at ')+e(air)+'</span>':'')
+      +'<p class="skm"><span class="skb">'+(x.kind==='trip'?t('Ausflug','Trip'):t('Essen','Food'))+'</span>'+(x.price?'<b>'+e(x.price)+'</b>':'')+e(place)+'</p>'
+      +'<h3>'+e(title)+'</h3><p>'+e(text)+'</p>'+(tags?'<div class="sktags">'+tags+'</div>':'')+(meta?'<ul class="meta">'+meta+'</ul>':'')
+      +'<p class="sklinks">'+links.join(' ')+'</p>'+(note?'<p class="small muted">ℹ️ '+e(note)+'</p>':'')
+      +'<p class="small muted">'+t('Stand','Updated')+': '+e(ck)+(x.likes?' · ♥ '+x.likes:'')+'</p></div></article>';
+  }
+  function filt(){[].forEach.call(grid.children,function(c){c.classList.toggle('hide',!!kind&&c.getAttribute('data-kind')!==kind)})}
+  [].forEach.call(document.querySelectorAll('.skchips .chip'),function(b,i,all){b.addEventListener('click',function(){
+    [].forEach.call(all,function(x){x.classList.remove('on')});b.classList.add('on');kind=b.getAttribute('data-k');filt()})});
+  fetch(grid.getAttribute('data-seekers'),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
+    var items=j.items||[]; if(!items.length)return; var air={};
+    (j.onair||[]).forEach(function(s){if(!s.aired)s.tips.forEach(function(id){air[id]=s.at})});
+    items.sort(function(a,b){return (air[b.id]?1:0)-(air[a.id]?1:0)});
+    if(limit)items=items.slice(0,limit);
+    grid.innerHTML=items.map(function(x){return card(x,air[x.id])}).join(''); filt();
+  }).catch(function(){});
+})();
