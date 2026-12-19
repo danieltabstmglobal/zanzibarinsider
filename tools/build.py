@@ -7,7 +7,7 @@ Texte:   in den Seitenfunktionen unten mit tx("Deutsch", "English", ru="...", it
 Daten:   data/directory.json (Verzeichnis), data/comments.json (freigegebene Kommentare)
 Neue Sprache: Code in LANGS eintragen und nach und nach ru=/it= ergänzen.
 """
-import json, os, html, re
+import json, os, html, re, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://zanzibarinsider.com"
@@ -23,6 +23,8 @@ EDITORIAL_MAIL = "redaktion@zanzibarinsider.com"
 RADIO = "https://fumbatownradio.app"
 RADIO_STREAM = "https://stream.perspektiveausland.app/listen/fumba_town_radio/radio.mp3"
 RADIO_NP = "https://stream.perspektiveausland.app/api/nowplaying/fumba_town_radio"
+SEEKERS_API = RADIO + "/seekers.php"   # Tipps der Rubrik The Food & Trip Seekers (Radio-App), live per assets/site.js
+SK = []
 
 NOINDEX = {"kunden"}  # per Direktlink erreichbar, nicht in Sitemap
 LANGS = ["de", "en"]               # später: "ru", "it"
@@ -397,7 +399,7 @@ def p_index(d, c):
 <div class="qgrid">{quick}</div>
 <div class="btn-row"><a class="btn btn-primary" href="{url('verzeichnis')}">{tx('Zum Verzeichnis', 'Open the directory')}</a><a class="btn btn-line" href="{url('verzeichnis', 'tipp')}">{tx('Tipp einsenden', 'Submit a tip')}</a></div>
 </div></section>
-''' + f'''
+''' + seekers_band(limit=3) + f'''
 <section><div class="wrap"><div class="split">
 <div class="rv"><span class="eyebrow">A · {tx('Für Reisende', 'For travellers')}</span><h2>{tx('Eine Insel, <em>viele Gesichter</em>', 'One island, <em>many faces</em>')}</h2>
 <p class="lead">{tx('Arabische, indische, persische und afrikanische Einflüsse treffen auf türkisfarbenes Wasser. Vom lebhaften Nungwi bis ins ruhige Jambiani findest du den Strand, der zu dir passt.', 'Arabic, Indian, Persian and African influences meet turquoise water. From lively Nungwi to quiet Jambiani you will find the beach that suits you.')}</p>
@@ -409,6 +411,70 @@ def p_index(d, c):
             tx("Der unabhängige Wegweiser für Sansibar: Reisetipps, Leben und Alltag auf der Insel und ein Verzeichnis mit Empfehlungen von Menschen vor Ort.",
                "The independent guide to Zanzibar: travel tips, living and daily life on the island, and a directory of recommendations from people on the ground."),
             body, "strand_luftbild.webp")
+
+
+def load_seekers():
+    """Freigegebene Seekers-Tipps zum Bauzeitpunkt (Fallback ohne JavaScript und für Suchmaschinen)."""
+    try:
+        with urllib.request.urlopen(SEEKERS_API, timeout=20) as r:
+            return json.load(r).get("items", [])
+    except Exception as ex:
+        print("Seekers-Tipps nicht geladen:", ex)
+        return []
+
+
+SKTAGS = {"family": ("👨‍👩‍👧", "Familie & Kinder", "Family & kids"), "sunset": ("🌅", "Sonnenuntergang", "Sunset"),
+          "beach": ("🏖", "Am Strand", "On the beach"), "seafood": ("🐟", "Fisch & Seafood", "Seafood"),
+          "vegetarian": ("🥗", "Vegetarisch", "Vegetarian"), "breakfast": ("☕", "Frühstück & Kaffee", "Breakfast & coffee"),
+          "romantic": ("💛", "Romantisch", "Romantic"), "swim": ("🤿", "Baden & Schnorcheln", "Swimming & snorkelling"),
+          "nature": ("🌿", "Natur", "Nature"), "culture": ("🏛", "Kultur & Geschichte", "Culture & history"), "rainy": ("☔", "Bei Regen", "Rainy day")}
+
+
+def sk_card(x):
+    de = L == "de"
+    title = (x.get("title_de") if de else "") or x["title"]
+    text = (x.get("text_de") if de else "") or x["text"]
+    note = (x.get("note_de") if de else "") or x.get("note", "")
+    place = (x.get("place_de") if de else "") or x.get("place", "")
+    hours = (x.get("hours_de") if de else "") or x.get("hours", "")
+    ck = x.get("checked", "")
+    ck = f"{ck[8:10]}.{ck[5:7]}.{ck[:4]}" if de and len(ck) == 10 else ck
+    kind = tx("Ausflug", "Trip") if x.get("kind") == "trip" else tx("Essen", "Food")
+    img = f'<img src="{RADIO}/seekers-img/{esc(x["img"])}" alt="" loading="lazy">' if x.get("img") else ""
+    tags = "".join(f'<span>{SKTAGS[t][0]} {SKTAGS[t][1] if de else SKTAGS[t][2]}</span>' for t in x.get("tags", []) if t in SKTAGS)
+    meta = []
+    if hours:
+        meta.append(f"<li>🕒 {esc(hours)}</li>")
+    if x.get("phone"):
+        meta.append(f'<li>📞 <a href="tel:{re.sub(r"[^+0-9]", "", x["phone"])}">{esc(x["phone"])}</a></li>')
+    links = []
+    if x.get("maps"):
+        links.append(f'<a href="{esc(x["maps"])}" rel="noopener" target="_blank">📍 {tx("Karte", "Map")}</a>')
+    if x.get("menu"):
+        links.append(f'<a href="{esc(x["menu"])}" rel="noopener" target="_blank">🍽 {tx("Speisekarte", "Menu")}</a>')
+    if x.get("url"):
+        links.append(f'<a href="{esc(x["url"])}" rel="noopener" target="_blank">{tx("Mehr", "More")} →</a>')
+    links.append(f'<a href="{RADIO}/#seekers/{esc(x["id"])}" rel="noopener">{tx("In der Radio-App", "In the radio app")} →</a>')
+    return f'''<article class="skc rv" data-kind="{esc(x.get('kind', 'food'))}">{img}<div class="in">
+<p class="skm"><span class="skb">{kind}</span>{('<b>' + esc(x['price']) + '</b>') if x.get('price') else ''}{esc(place)}</p>
+<h3>{esc(title)}</h3><p>{esc(text)}</p>{('<div class="sktags">' + tags + '</div>') if tags else ''}
+{('<ul class="meta">' + ''.join(meta) + '</ul>') if meta else ''}<p class="sklinks">{' '.join(links)}</p>
+{('<p class="small muted">ℹ️ ' + esc(note) + '</p>') if note else ''}<p class="small muted">{tx('Stand', 'Updated')}: {esc(ck)}</p></div></article>'''
+
+
+def seekers_band(limit=None, band=False):
+    items = SK[:limit] if limit else SK
+    cards = "".join(sk_card(x) for x in items)
+    chips = "" if limit else f'''<div class="chips skchips"><button class="chip on" data-k="">{tx("Alle", "All")}</button><button class="chip" data-k="food">🍽 {tx("Essen & Trinken", "Food & drink")}</button><button class="chip" data-k="trip">🧭 {tx("Ausflüge & Orte", "Trips & places")}</button></div>'''
+    more = (f'<a class="btn btn-primary" href="{url("reisen", "seekers")}">{tx("Alle Tipps ansehen", "See all tips")}</a>' if limit
+            else f'<a class="btn btn-primary" href="{RADIO}/#seekers">{tx("Eigenen Tipp senden", "Send your own tip")}</a>')
+    return f'''<section id="seekers"{' class="band"' if band else ''}><div class="wrap">
+<div class="skhead rv"><img src="/img/seekers-logo.webp" alt="The Food &amp; Trip Seekers · Zanzibar" width="120" height="103" loading="lazy">
+<div><span class="eyebrow">The Food &amp; Trip Seekers</span><h2>{tx("Gut essen, <em>mehr entdecken</em>", "Eat well, <em>explore more</em>")}</h2>
+<p class="lead">{tx("Restaurants, Märkte und Ausflugsziele auf Sansibar, ausgesucht von der Seekers-Redaktion und Hörern von Fumba Town Radio. Ausgewählte Tipps laufen auch im Radio in der „Seekers Corner“.", "Restaurants, markets and places to visit on Zanzibar, picked by the Seekers team and Fumba Town Radio listeners. Selected tips also air on the radio in the Seekers Corner.")}</p></div></div>
+{chips}<div class="skgrid" data-seekers="{SEEKERS_API}" data-radio="{RADIO}" data-limit="{limit or 0}">{cards}</div>
+<div class="btn-row">{more}<a class="btn btn-line" href="{RADIO}">{tx("Fumba Town Radio hören", "Listen to Fumba Town Radio")}</a></div>
+</div></section>'''
 
 
 def magazine_band():
@@ -443,7 +509,7 @@ def p_reisen(d, c):
                 crumbs=crumbs(tx("Reisen", "Travel")))
     body += f'''
 <nav class="subnav" aria-label="{tx('Seitenübersicht', 'On this page')}"><div class="wrap">
-<a href="#reisezeit">{tx('Reisezeit', 'When to go')}</a><a href="#straende">{tx('Strände', 'Beaches')}</a><a href="#stonetown">Stone Town</a><a href="#erlebnisse">{tx('Erlebnisse', 'Experiences')}</a><a href="#einreise">{tx('Einreise', 'Entry')}</a><a href="#unterwegs">{tx('Unterwegs', 'Getting around')}</a><a href="#notfall">{tx('Notfall', 'Emergency')}</a><a href="#auszeit">{tx('Auszeit', 'Getaways')}</a><a href="#anreise">{tx('Anreise', 'Getting here')}</a>
+<a href="#reisezeit">{tx('Reisezeit', 'When to go')}</a><a href="#straende">{tx('Strände', 'Beaches')}</a><a href="#stonetown">Stone Town</a><a href="#erlebnisse">{tx('Erlebnisse', 'Experiences')}</a><a href="#seekers">{tx('Essen & Ausflüge', 'Food & trips')}</a><a href="#einreise">{tx('Einreise', 'Entry')}</a><a href="#unterwegs">{tx('Unterwegs', 'Getting around')}</a><a href="#notfall">{tx('Notfall', 'Emergency')}</a><a href="#auszeit">{tx('Auszeit', 'Getaways')}</a><a href="#anreise">{tx('Anreise', 'Getting here')}</a>
 </div></nav>
 
 <section id="reisezeit"><div class="wrap">
@@ -490,6 +556,7 @@ def p_reisen(d, c):
 <div class="card rv"><h3>{tx('Safari auf dem Festland', 'Mainland safari')}</h3><p>{tx('Mikumi oder Selous lassen sich gut mit dem Strandurlaub verbinden.', 'Mikumi or Selous combine well with a beach holiday.')}</p></div>
 </div></div></section>
 
+{seekers_band()}
 <section id="einreise"><div class="wrap narrow">
 <div class="head"><span class="eyebrow">{tx('Einreise & Versicherung', 'Entry & insurance')}</span><h2>{tx('Visum und Pflichtversicherung <em>ohne Stress</em>', 'Visa and mandatory insurance <em>without stress</em>')}</h2></div>
 <details open><summary>{tx('Touristenvisum (eVisa) ausfüllen: Tipps', 'Filling in the tourist visa (eVisa): tips')}</summary><div class="in"><ul>
@@ -929,8 +996,9 @@ def build_lang(lang, d, c):
 
 
 def main():
-    global NEWS
+    global NEWS, SK
     d, c = load_dir()
+    SK = load_seekers()
     NEWS = load_news()
     for lang in LANGS:
         build_lang(lang, d, c)
