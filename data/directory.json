@@ -61,7 +61,7 @@
       "id": "soul-beach-hotel",
       "cat": "unterkunft",
       "name": "The Soul Zanzibar Beach Hotel and Spa",
-      "status": "partner",
+      "status": "verified",
       "loc": {
         "de": "Sansibar (nicht zu verwechseln mit The SOUL in Paje)",
         "en": "Zanzibar (not to be confused with The SOUL in Paje)"
@@ -356,7 +356,7 @@
       "id": "sebule-spa",
       "cat": "wellness",
       "name": "Sebule Spa (MedSpa Africa)",
-      "status": "partner",
+      "status": "verified",
       "loc": "Fumba Town",
       "url": "https://www.medspa.africa",
       "text": {
