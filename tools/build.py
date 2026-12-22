@@ -423,7 +423,15 @@ def load_seekers():
         return []
 
 
-SKTAGS = {"family": ("👨‍👩‍👧", "Familie & Kinder", "Family & kids"), "sunset": ("🌅", "Sonnenuntergang", "Sunset"),
+SKAREAS = {"stonetown": ("Stone Town", "Stone Town"), "north": ("Nungwi & Kendwa", "Nungwi & Kendwa"), "northeast": ("Nordosten", "North-east"),
+           "southeast": ("Paje & Südosten", "Paje & south-east"), "south": ("Süden", "South"), "fumba": ("Fumba", "Fumba"), "west": ("Westküste", "West coast"),
+           "pemba": ("Pemba", "Pemba"), "other": ("Andere", "Other")}
+SKCUI = {"swahili": ("Swahili-Küche", "Swahili cuisine"), "seafood": ("Fisch & Grill", "Seafood & grill"), "indian": ("Indisch", "Indian"), "italian": ("Italienisch", "Italian"),
+         "asian": ("Asiatisch", "Asian"), "fusion": ("Fusion Asiatisch/Afrikanisch", "Fusion Asian / African"), "international": ("International", "International"),
+         "burgers": ("Burger & Pizza", "Burgers & pizza"), "local": ("Ganz lokal / Streetfood", "Very local / street food"), "coffee": ("Café & Bäckerei", "Coffee bar & bakery"),
+         "musicbar": ("Musikbar", "Music bar"), "nightclub": ("Nachtclub", "Night club")}
+SKRES = {"always": ("Reservierung nötig", "Reservation needed"), "recommended": ("Reservierung empfohlen", "Reservation recommended"), "no": ("Keine Reservierung nötig", "No reservation needed")}
+SKTAGS = {"rooftop": ("🏙", "Dachterrasse", "Rooftop"), "seaview": ("🌊", "Meerblick", "Sea view"), "livemusic": ("🎶", "Livemusik", "Live music"), "family": ("👨‍👩‍👧", "Familie & Kinder", "Family & kids"), "sunset": ("🌅", "Sonnenuntergang", "Sunset"),
           "beach": ("🏖", "Am Strand", "On the beach"), "seafood": ("🐟", "Fisch & Seafood", "Seafood"),
           "vegetarian": ("🥗", "Vegetarisch", "Vegetarian"), "breakfast": ("☕", "Frühstück & Kaffee", "Breakfast & coffee"),
           "romantic": ("💛", "Romantisch", "Romantic"), "swim": ("🤿", "Baden & Schnorcheln", "Swimming & snorkelling"),
@@ -455,7 +463,20 @@ def sk_card(x):
     if x.get("url"):
         links.append(f'<a href="{esc(x["url"])}" rel="noopener" target="_blank">{tx("Mehr", "More")} →</a>')
     links.append(f'<a href="{RADIO}/#seekers/{esc(x["id"])}" rel="noopener">{tx("In der Radio-App", "In the radio app")} →</a>')
-    return f'''<article class="skc rv" data-kind="{esc(x.get('kind', 'food'))}">{img}<div class="in">
+    i = 0 if de else 1
+    extra = []
+    if x.get("signature"):
+        extra.append(f"<li>⭐ {esc(x['signature'])}</li>")
+    if x.get("cuisine"):
+        extra.append("<li>🍴 " + " · ".join(SKCUI[k][i] for k in x["cuisine"] if k in SKCUI) + "</li>")
+    if x.get("coffee_tzs"):
+        extra.append(f"<li>☕ Americano {int(x['coffee_tzs']):,} TZS</li>".replace(",", "." if de else ","))
+    if x.get("reserve") in SKRES:
+        extra.append(f"<li>📅 {SKRES[x['reserve']][i]}{(': ' + esc(x['reserve_contact'])) if x.get('reserve_contact') else ''}</li>")
+    if x.get("events"):
+        extra.append(f"<li>🎶 {esc(x['events'])}</li>")
+    meta += extra
+    return f'''<article class="skc rv" data-kind="{esc(x.get('kind', 'food'))}" data-area="{esc(x.get('area', ''))}">{img}<div class="in">
 <p class="skm"><span class="skb">{kind}</span>{('<b>' + esc(x['price']) + '</b>') if x.get('price') else ''}{esc(place)}</p>
 <h3>{esc(title)}</h3><p>{esc(text)}</p>{('<div class="sktags">' + tags + '</div>') if tags else ''}
 {('<ul class="meta">' + ''.join(meta) + '</ul>') if meta else ''}<p class="sklinks">{' '.join(links)}</p>
@@ -466,15 +487,43 @@ def seekers_band(limit=None, band=False):
     items = SK[:limit] if limit else SK
     cards = "".join(sk_card(x) for x in items)
     chips = "" if limit else f'''<div class="chips skchips"><button class="chip on" data-k="">{tx("Alle", "All")}</button><button class="chip" data-k="food">🍽 {tx("Essen & Trinken", "Food & drink")}</button><button class="chip" data-k="trip">🧭 {tx("Ausflüge & Orte", "Trips & places")}</button></div>'''
-    more = (f'<a class="btn btn-primary" href="{url("reisen", "seekers")}">{tx("Alle Tipps ansehen", "See all tips")}</a>' if limit
-            else f'<a class="btn btn-primary" href="{RADIO}/#seekers">{tx("Eigenen Tipp senden", "Send your own tip")}</a>')
+    used = [a for a in SKAREAS if any(x.get("area") == a for x in SK)]
+    if not limit and len(used) > 1:
+        chips += '<div class="chips skareas">' + "".join(f'<button class="chip" data-a="{a}">📍 {SKAREAS[a][0 if L == "de" else 1]}</button>' for a in used) + "</div>"
+    rest = f"{RADIO}/restaurant" + ("?lang=de" if L == "de" else "")
+    more = (f'<a class="btn btn-primary" href="{url("reisen", "seekers")}">{tx("Alle Tipps ansehen", "See all tips")}</a><a class="btn btn-line" href="{url("reisen", "tipp-senden")}">{tx("Tipp senden", "Send a tip")}</a>' if limit
+            else f'<a class="btn btn-primary" href="#tipp-senden">{tx("Eigenen Tipp senden", "Send your own tip")}</a><a class="btn btn-line" href="{rest}">{tx("Restaurant eintragen", "List your restaurant")}</a>')
     return f'''<section id="seekers"{' class="band"' if band else ''}><div class="wrap">
 <div class="skhead rv"><img src="/img/seekers-logo.webp" alt="The Food &amp; Trip Seekers · Zanzibar" width="120" height="103" loading="lazy">
 <div><span class="eyebrow">The Food &amp; Trip Seekers</span><h2>{tx("Gut essen, <em>mehr entdecken</em>", "Eat well, <em>explore more</em>")}</h2>
 <p class="lead">{tx("Restaurants, Märkte und Ausflugsziele auf Sansibar, ausgesucht von der Seekers-Redaktion und Hörern von Fumba Town Radio. Ausgewählte Tipps laufen auch im Radio in der „Seekers Corner“.", "Restaurants, markets and places to visit on Zanzibar, picked by the Seekers team and Fumba Town Radio listeners. Selected tips also air on the radio in the Seekers Corner.")}</p></div></div>
 {chips}<div class="skgrid" data-seekers="{SEEKERS_API}" data-radio="{RADIO}" data-limit="{limit or 0}">{cards}</div>
 <div class="btn-row">{more}<a class="btn btn-line" href="{RADIO}">{tx("Fumba Town Radio hören", "Listen to Fumba Town Radio")}</a></div>
+{"" if limit else seekers_forms(rest)}
 </div></section>'''
+
+
+def seekers_forms(rest):
+    """Tip form for everyone (posts straight to the radio app's database) and the restaurant questionnaire link."""
+    areas = "".join(f'<option value="{k}">{v[0] if L == "de" else v[1]}</option>' for k, v in SKAREAS.items())
+    return f'''<div class="skforms">
+<form class="skform rv" id="tipp-senden" data-api="{SEEKERS_API}" novalidate>
+<h3>{tx("Ihr Tipp für die Seekers", "Your tip for the Seekers")}</h3>
+<p class="small muted">{tx("Ein Café, ein Marktstand, ein Strand, ein Ausflug? Das Team prüft jeden Tipp, bearbeitet ihn vielleicht und veröffentlicht ihn in der Radio-App und hier. Manche Tipps laufen im Radio.", "A café, a market stall, a beach, a trip? The team checks every tip, may edit it and publishes it in the radio app and here. Some tips are read out on the radio.")}</p>
+<div class="two"><label>{tx("Art", "Kind")}<select name="kind"><option value="food">🍽 {tx("Essen & Trinken", "Food & drink")}</option><option value="trip">🧭 {tx("Ausflug & Ort", "Trip & place")}</option></select></label>
+<label>{tx("Gegend", "Area")}<select name="area"><option value="">–</option>{areas}</select></label></div>
+<label>{tx("Name des Ortes / genaue Lage", "Name of the place / exact location")}<input name="place" maxlength="60"></label>
+<label>{tx("Titel", "Title")} *<input name="title" maxlength="80" required></label>
+<label>{tx("Ihr Tipp", "Your tip")} *<textarea name="text" maxlength="700" required placeholder="{tx("Was ist es, warum gefällt es Ihnen, praktische Hinweise (Zeiten, Anfahrt)?", "What is it, why do you like it, practical advice (times, how to get there)?")}"></textarea></label>
+<div class="two"><label>Link <small>({tx("optional", "optional")})</small><input name="url" type="url" placeholder="https://"></label><label>Google Maps <small>({tx("optional", "optional")})</small><input name="maps" type="url" placeholder="https://maps.app.goo.gl/…"></label></div>
+<label>{tx("Foto (optional, selbst aufgenommen)", "Photo (optional, taken by you)")}<input name="photo" type="file" accept="image/jpeg,image/png,image/webp"></label>
+<label class="op" hidden><input type="checkbox" name="rights" value="1"> {tx("Ich habe das Foto selbst gemacht (oder darf es weitergeben), und The Food &amp; Trip Seekers dürfen es veröffentlichen.", "I took this photo myself (or may share it), and The Food &amp; Trip Seekers may publish it.")}</label>
+<div class="two"><label>{tx("Ihr Name (optional, wird beim Tipp gezeigt)", "Your name (optional, shown with the tip)")}<input name="name" maxlength="40"></label><label>{tx("E-Mail (optional, nur für Rückfragen)", "Email (optional, only for questions)")}<input name="email" type="email" maxlength="120"></label></div>
+<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<p class="skmsg" hidden></p><button class="btn btn-primary" type="submit">{tx("Tipp senden", "Send tip")}</button></form>
+<a class="skjoin rv" href="{rest}"><img src="/img/seekers-logo.webp" alt="" width="90" height="77" loading="lazy"><span><b>{tx("Sie haben ein Restaurant, Café oder eine Bar?", "Own a restaurant, café or bar?")}</b>
+{tx("Stellen Sie Ihr Lokal den Food &amp; Trip Seekers vor – kurzer Fragebogen, kostenlos. Mit Fotos, Öffnungszeiten, Reservierung und Anfahrt.", "Tell The Food &amp; Trip Seekers about your place – a short questionnaire, free of charge. With photos, opening hours, reservations and directions.")}<em>{tx("Zum Fragebogen", "To the questionnaire")} →</em></span></a>
+</div>'''
 
 
 def magazine_band():

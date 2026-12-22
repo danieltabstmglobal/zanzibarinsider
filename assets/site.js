@@ -149,7 +149,10 @@
 (function(){
   var grid=document.querySelector('[data-seekers]'); if(!grid||!window.fetch)return;
   var de=(document.body.getAttribute('data-lang')||'de')==='de', radio=grid.getAttribute('data-radio'), limit=+grid.getAttribute('data-limit')||0, kind='';
-  var TAGS={family:['👨‍👩‍👧','Familie & Kinder','Family & kids'],sunset:['🌅','Sonnenuntergang','Sunset'],beach:['🏖','Am Strand','On the beach'],seafood:['🐟','Fisch & Seafood','Seafood'],vegetarian:['🥗','Vegetarisch','Vegetarian'],breakfast:['☕','Frühstück & Kaffee','Breakfast & coffee'],romantic:['💛','Romantisch','Romantic'],swim:['🤿','Baden & Schnorcheln','Swimming & snorkelling'],nature:['🌿','Natur','Nature'],culture:['🏛','Kultur & Geschichte','Culture & history'],rainy:['☔','Bei Regen','Rainy day']};
+  var CUI={swahili:['Swahili-Küche','Swahili cuisine'],seafood:['Fisch & Grill','Seafood & grill'],indian:['Indisch','Indian'],italian:['Italienisch','Italian'],asian:['Asiatisch','Asian'],fusion:['Fusion Asiatisch/Afrikanisch','Fusion Asian / African'],international:['International','International'],burgers:['Burger & Pizza','Burgers & pizza'],local:['Ganz lokal / Streetfood','Very local / street food'],coffee:['Café & Bäckerei','Coffee bar & bakery'],musicbar:['Musikbar','Music bar'],nightclub:['Nachtclub','Night club']};
+  var RES={always:['Reservierung nötig','Reservation needed'],recommended:['Reservierung empfohlen','Reservation recommended'],no:['Keine Reservierung nötig','No reservation needed']};
+  var area='', rate=0;
+  var TAGS={rooftop:['🏙','Dachterrasse','Rooftop'],seaview:['🌊','Meerblick','Sea view'],livemusic:['🎶','Livemusik','Live music'],family:['👨‍👩‍👧','Familie & Kinder','Family & kids'],sunset:['🌅','Sonnenuntergang','Sunset'],beach:['🏖','Am Strand','On the beach'],seafood:['🐟','Fisch & Seafood','Seafood'],vegetarian:['🥗','Vegetarisch','Vegetarian'],breakfast:['☕','Frühstück & Kaffee','Breakfast & coffee'],romantic:['💛','Romantisch','Romantic'],swim:['🤿','Baden & Schnorcheln','Swimming & snorkelling'],nature:['🌿','Natur','Nature'],culture:['🏛','Kultur & Geschichte','Culture & history'],rainy:['☔','Bei Regen','Rainy day']};
   function e(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
   function t(d,en){return de?d:en}
   function card(x,air){
@@ -160,22 +163,49 @@
     if(x.url)links.push('<a href="'+e(x.url)+'" rel="noopener" target="_blank">'+t('Mehr','More')+' →</a>');
     links.push('<a href="'+radio+'/#seekers/'+e(x.id)+'" rel="noopener">'+t('In der Radio-App','In the radio app')+' →</a>');
     var tags=(x.tags||[]).filter(function(k){return TAGS[k]}).map(function(k){return '<span>'+TAGS[k][0]+' '+(de?TAGS[k][1]:TAGS[k][2])+'</span>'}).join('');
-    var meta=(hours?'<li>🕒 '+e(hours)+'</li>':'')+(x.phone?'<li>📞 <a href="tel:'+e(x.phone.replace(/[^+0-9]/g,''))+'">'+e(x.phone)+'</a></li>':'');
-    return '<article class="skc in" data-kind="'+e(x.kind)+'">'+(x.img?'<img src="'+radio+'/seekers-img/'+e(x.img)+'" alt="" loading="lazy">':'')+'<div class="in">'
+    var I=de?0:1;
+    var meta=(hours?'<li>🕒 '+e(hours)+'</li>':'')+(x.phone?'<li>📞 <a href="tel:'+e(x.phone.replace(/[^+0-9]/g,''))+'">'+e(x.phone)+'</a>'+(x.wa?' · <a href="https://wa.me/'+e(x.wa.replace(/[^0-9]/g,''))+'" rel="noopener" target="_blank">WhatsApp</a>':'')+'</li>':'')
+      +(x.signature?'<li>⭐ '+e(x.signature)+'</li>':'')
+      +((x.cuisine||[]).length?'<li>🍴 '+x.cuisine.filter(function(k){return CUI[k]}).map(function(k){return CUI[k][I]}).join(' · ')+'</li>':'')
+      +(x.coffee_tzs?'<li>☕ Americano '+(+x.coffee_tzs).toLocaleString(de?'de':'en')+' TZS'+(rate?' (≈ '+(x.coffee_tzs/rate).toLocaleString(de?'de':'en',{style:'currency',currency:'EUR'})+')':'')+'</li>':'')
+      +(RES[x.reserve]?'<li>📅 '+RES[x.reserve][I]+(x.reserve_contact?': '+e(x.reserve_contact):'')+'</li>':'')
+      +(x.events?'<li>🎶 '+e(x.events)+'</li>':'');
+    var gal=(x.gallery||[]).length?'<div class="skgal">'+x.gallery.map(function(n){return '<a href="'+radio+'/seekers-img/'+e(n)+'" target="_blank" rel="noopener"><img src="'+radio+'/seekers-img/'+e(n)+'" alt="" loading="lazy"></a>'}).join('')+'</div>':'';
+    return '<article class="skc in" data-kind="'+e(x.kind)+'" data-area="'+e(x.area||'')+'">'+(x.img?'<img src="'+radio+'/seekers-img/'+e(x.img)+'" alt="" loading="lazy">':'')+'<div class="in">'
       +(air?'<span class="skair">🎙 '+t('Heute im Radio um ','On the radio today at ')+e(air)+'</span>':'')
       +'<p class="skm"><span class="skb">'+(x.kind==='trip'?t('Ausflug','Trip'):t('Essen','Food'))+'</span>'+(x.price?'<b>'+e(x.price)+'</b>':'')+e(place)+'</p>'
-      +'<h3>'+e(title)+'</h3><p>'+e(text)+'</p>'+(tags?'<div class="sktags">'+tags+'</div>':'')+(meta?'<ul class="meta">'+meta+'</ul>':'')
+      +'<h3>'+e(title)+'</h3><p>'+e(text)+'</p>'+(tags?'<div class="sktags">'+tags+'</div>':'')+gal+(meta?'<ul class="meta">'+meta+'</ul>':'')
       +'<p class="sklinks">'+links.join(' ')+'</p>'+(note?'<p class="small muted">ℹ️ '+e(note)+'</p>':'')
       +'<p class="small muted">'+t('Stand','Updated')+': '+e(ck)+(x.likes?' · ♥ '+x.likes:'')+'</p></div></article>';
   }
-  function filt(){[].forEach.call(grid.children,function(c){c.classList.toggle('hide',!!kind&&c.getAttribute('data-kind')!==kind)})}
-  [].forEach.call(document.querySelectorAll('.skchips .chip'),function(b,i,all){b.addEventListener('click',function(){
+  function filt(){[].forEach.call(grid.children,function(c){c.classList.toggle('hide',(!!kind&&c.getAttribute('data-kind')!==kind)||(!!area&&c.getAttribute('data-area')!==area))})}
+  [].forEach.call(document.querySelectorAll('.skareas .chip'),function(b,i,all){b.addEventListener('click',function(){var on=area!==b.getAttribute('data-a');
+    [].forEach.call(all,function(x){x.classList.remove('on')});if(on)b.classList.add('on');area=on?b.getAttribute('data-a'):'';filt()})});
+  [].forEach.call(document.querySelectorAll('.skchips:not(.skareas) .chip'),function(b,i,all){b.addEventListener('click',function(){
     [].forEach.call(all,function(x){x.classList.remove('on')});b.classList.add('on');kind=b.getAttribute('data-k');filt()})});
   fetch(grid.getAttribute('data-seekers'),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
-    var items=j.items||[]; if(!items.length)return; var air={};
+    rate=j.tzs_per_eur||0; var items=j.items||[]; if(!items.length)return; var air={};
     (j.onair||[]).forEach(function(s){if(!s.aired)s.tips.forEach(function(id){air[id]=s.at})});
     items.sort(function(a,b){return (air[b.id]?1:0)-(air[a.id]?1:0)});
     if(limit)items=items.slice(0,limit);
     grid.innerHTML=items.map(function(x){return card(x,air[x.id])}).join(''); filt();
   }).catch(function(){});
+})();
+
+/* Tipp an die Seekers senden (landet direkt in der Datenbank der Radio-App, Redaktion prüft) */
+(function(){
+  var f=document.querySelector('form.skform'); if(!f||!window.FormData)return;
+  var de=(document.body.getAttribute('data-lang')||'de')==='de', msg=f.querySelector('.skmsg'), ph=f.querySelector('[name=photo]'), rl=f.querySelector('[name=rights]').parentNode;
+  ph.addEventListener('change',function(){rl.hidden=!ph.files.length});
+  function say(t,ok){msg.textContent=t;msg.className='skmsg '+(ok?'ok':'err');msg.hidden=false}
+  f.addEventListener('submit',function(ev){ev.preventDefault();
+    if(f.elements['title'].value.trim().length<3||f.elements['text'].value.trim().length<20)return say(de?'Bitte einen Titel und ein paar Sätze schreiben.':'Please add a title and a few sentences.');
+    if(ph.files.length&&!f.elements['rights'].checked)return say(de?'Bitte bestätigen, dass Sie das Foto weitergeben dürfen.':'Please confirm that you may share the photo.');
+    var fd=new FormData(f); fd.append('type','tip'); if(!ph.files.length)fd.delete('photo');
+    var b=f.querySelector('button'); b.disabled=true;
+    fetch(f.getAttribute('data-api'),{method:'POST',body:fd}).then(function(r){return r.json().then(function(j){return [r.ok,j]})}).then(function(a){
+      if(!a[0]||!a[1].ok)throw new Error(a[1].error||'Fehler');
+      f.reset(); rl.hidden=true; say(de?'Danke! Ihr Tipp ist beim Seekers-Team angekommen. Wenn er passt, steht er bald in der Radio-App und hier.':'Thank you! Your tip has reached the Seekers team. If it fits, you will find it in the radio app and here soon.',true);
+    }).catch(function(x){say(x.message||(de?'Keine Verbindung – bitte noch einmal versuchen.':'No connection – please try again.'))}).then(function(){b.disabled=false});
+  });
 })();
